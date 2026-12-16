@@ -36,24 +36,58 @@ git push
 
 推送成功後，GitHub Pages 會自動部署最新內容。可在 repo 的 **Actions** 分頁查看建置狀態。
 
-## 本機遊玩
+## 下載後本機遊玩
 
-直接用瀏覽器開啟 repo 根目錄的 `index.html` 即可看到選單。每款遊戲卡片會開啟各自的 HTML 頁面。背景影片及外部圖片、連結需要網路連線。
-
-三款 3D 遊戲都附有可直接部署的 `dist/` 建置版本，所以 Pages 不需要安裝 Node.js。若要修改 3D 遊戲原始碼，可進入對應遊戲資料夾執行：
+從 GitHub 下載 ZIP 解壓縮或 `git clone` 下來後，可依需求選擇以下任一種方式執行：
 
 ```bash
+git clone https://github.com/sam3855043/timeline_game.git
+cd timeline_game
+```
+
+### 方式一：啟動本機網頁伺服器（推薦，五款遊戲都能直接玩）
+
+三款 3D 遊戲（`事件時間線 3D`、`Cyber Runner 3D`、`心靈共感 3D`）的 `dist/` 打包檔使用瀏覽器 ES Module（`<script type="module">`），若直接雙擊 HTML（`file://` 協定）會被瀏覽器的安全規則（CORS）擋下。  
+在專案根目錄執行**任一個**本機伺服器指令即可玩全部五款遊戲（已附 `dist/`，不需要另外執行 `npm install`）：
+
+- **使用 Python**（Windows / macOS 常見內建）：
+  ```bash
+  python -m http.server 8080
+  ```
+- **使用 Node.js**：
+  ```bash
+  npx serve . -l 8080
+  ```
+- **使用 VS Code**：安裝 **Live Server** 擴充套件後，對根目錄 `index.html` 按右鍵選擇 **Open with Live Server**。
+
+啟動後用瀏覽器開啟 `http://localhost:8080/`，即可從遊戲大廳點選五款遊戲遊玩。
+
+### 方式二：單純雙擊開啟單頁版遊戲（免伺服器）
+
+若沒有要玩 3D 版，可直接用瀏覽器雙擊開啟這兩款單頁遊戲：
+- `./games/timeline_game/index.html`（事件時間線）
+- `./games/Clue_game/index.html`（豪宅疑雲）
+
+（背景影片及外部圖片、連結需要網路連線。）
+
+### 方式三：開發模式執行／修改 3D 遊戲原始碼
+
+三款 3D 遊戲都附有可直接部署的 `dist/` 建置版本，所以 GitHub Pages 不需要安裝 Node.js。若要以開發模式啟動或修改 3D 遊戲原始碼，請進入對應遊戲資料夾（以 `wavelength_3d` 為例）：
+
+```bash
+cd games/wavelength_3d
 npm install
 npm run dev
 ```
 
-要重新建立靜態版本則執行：
+要重新產生 `dist/` 靜態版本或預覽正式打包結果則執行：
 
 ```bash
 npm run build
+npm run preview
 ```
 
-`vite.config.js` 已使用相對資源路徑，支援部署在 GitHub Pages 的 repo 子路徑下。重新建置後請一併提交更新的 `dist/` 內容。
+`vite.config.js` 已使用相對資源路徑（`base: './'`），支援部署在 GitHub Pages 的 repo 子路徑下。重新建置後請一併提交更新的 `dist/` 內容。
 
 ## 專案結構
 
