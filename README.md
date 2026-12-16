@@ -1,6 +1,6 @@
 # PLAYROOM｜遊戲大廳
 
-這個 repo 收錄四款可在瀏覽器遊玩的遊戲，入口頁會列出各遊戲與簡介。
+這個 repo 收錄五款可在瀏覽器遊玩的遊戲，入口頁會列出各遊戲與簡介。
 
 ## 遊戲列表
 
@@ -10,6 +10,7 @@
 | 事件時間線 3D | 以立體桌面呈現的時間線派對桌遊；1–4 人 | [遊玩](./games/timeline_game_3d/dist/index.html) |
 | 豪宅疑雲 | 搜證並找出兇手、兇器與案發地點；3–6 人 | [遊玩](./games/Clue_game/index.html) |
 | Cyber Runner 3D | 霓虹風格 3D 街機賽道遊戲 | [遊玩](./games/cyber_runner_3d/dist/index.html) |
+| 心靈共感 3D（Wavelength） | 立體機械光譜轉盤與兩隊心靈猜心派對桌遊 | [遊玩](./games/wavelength_3d/dist/index.html) |
 
 ## 部署到 GitHub Pages
 
@@ -39,7 +40,7 @@ git push
 
 直接用瀏覽器開啟 repo 根目錄的 `index.html` 即可看到選單。每款遊戲卡片會開啟各自的 HTML 頁面。背景影片及外部圖片、連結需要網路連線。
 
-兩款 3D 遊戲都附有可直接部署的 `dist/` 建置版本，所以 Pages 不需要安裝 Node.js。若要修改 3D 遊戲原始碼，可進入對應遊戲資料夾執行：
+三款 3D 遊戲都附有可直接部署的 `dist/` 建置版本，所以 Pages 不需要安裝 Node.js。若要修改 3D 遊戲原始碼，可進入對應遊戲資料夾執行：
 
 ```bash
 npm install
@@ -64,6 +65,7 @@ games/
   cyber_runner_3d/                 Cyber Runner 3D 原始碼與 dist
   timeline_game/                   事件時間線卡牌版
   timeline_game_3d/                事件時間線 3D 原始碼與 dist
+  wavelength_3d/                   心靈共感 3D（Wavelength）原始碼與 dist
 ```
 
 `node_modules` 和各遊戲原本的 `.git` 目錄不納入這個 repo；所需相依套件可由 `package-lock.json` 還原。

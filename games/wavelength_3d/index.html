@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090e1a" />
+  <title>心靈共感 3D｜Wavelength Exquisite 3D</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="wavelength-canvas"></canvas>
+
+  <header class="topbar">
+    <div class="row">
+      <a href="../../index.html" class="btn sub small">← 返回大廳</a>
+      <h1>◈ 心靈共感 <span class="tag-3d">3D</span></h1>
+    </div>
+    <div class="row">
+      <div id="cameraBar" class="row hidden">
+        <button id="camFront" class="btn sub small">正面</button>
+        <button id="camAngle" class="btn sub small">斜角</button>
+        <button id="camTop" class="btn sub small">俯視</button>
+      </div>
+      <label class="sound-toggle">
+        <input id="soundToggle" type="checkbox" checked /> 音效
+      </label>
+      <button id="rulesBtn" class="btn sub small">規則說明</button>
+      <button id="restartBtn" class="btn sub small hidden">重新開始</button>
+    </div>
+  </header>
+
+  <!-- Setup Modal -->
+  <main id="setupWrap" class="setup-wrap">
+    <section class="setup glass">
+      <div class="eyebrow">WAVELENGTH · 3D TELEPATHY PARTY GAME</div>
+      <h2 class="setup-title">心靈共感 3D</h2>
+      <p class="lead">
+        經典社交推理桌遊《Wavelength》3D 精緻版。感應者看穿秘密光譜位置後給出一個線索，隊友必須憑藉默契轉動 3D 機械指針，精準命中靶心！
+      </p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="team1Name">藍隊名稱（先攻）</label>
+          <input id="team1Name" type="text" value="量子藍隊" maxlength="14" />
+        </div>
+        <div class="field">
+          <label for="team2Name">紅隊名稱（後攻 · 起始 +1 分平衡）</label>
+          <input id="team2Name" type="text" value="脈衝紅隊" maxlength="14" />
+        </div>
+        <div class="field">
+          <label for="targetScore">勝利目標分數</label>
+          <select id="targetScore">
+            <option value="6">6 分（快速場）</option>
+            <option value="10" selected>10 分（標準規則）</option>
+            <option value="14">14 分（延長賽）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>選擇遊玩題目分類</label>
+        <div id="categoryChips" class="row"></div>
+      </div>
+
+      <div class="notice">
+        <strong>遊戲流程：</strong>
+        ① 感應者打開 3D 遮罩偷看秘密目標區並寫下/說出單一線索 →
+        ② 隊友拖曳 3D 紅色指針或滑桿鎖定位置 →
+        ③ 敵隊猜測中心點在指針「左邊」還是「右邊」 →
+        ④ 揭曉遮罩！4 分正中紅心、3 分相鄰、2 分外圈，敵隊猜中左右得 1 分。
+      </div>
+
+      <button id="startBtn" class="btn start-btn">啟動 3D 共感儀器 →</button>
+    </section>
+  </main>
+
+  <!-- In-game HUD -->
+  <section id="gameHud" class="game-hud hidden">
+    <div class="hud-top">
+      <div class="score-pill team1 glass" id="t1Card">
+        <span class="team-dot blue"></span>
+        <div>
+          <strong id="t1Name">量子藍隊</strong>
+          <small><span id="t1Score">0</span> / <span class="goal-num">10</span> 分</small>
+        </div>
+      </div>
+
+      <div class="phase-banner glass">
+        <div class="eyebrow" id="roundBadge">ROUND 1 · 藍隊回合</div>
+        <strong id="phaseTitle">感應者準備階段</strong>
+      </div>
+
+      <div class="score-pill team2 glass" id="t2Card">
+        <span class="team-dot red"></span>
+        <div>
+          <strong id="t2Name">脈衝紅隊</strong>
+          <small><span id="t2Score">1</span> / <span class="goal-num">10</span> 分</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock glass">
+      <!-- Phase 1: Psychic Peek -->
+      <div id="phasePsychic" class="phase-panel">
+        <p id="psychicGuide" class="prompt">
+          請其他玩家暫時移開視線！感應者點擊「打開遮罩偷看目標」確認 4 分靶心位置後，輸入線索。
+        </p>
+        <div class="row center-row">
+          <button id="peekToggleBtn" class="btn sub">👁 打開遮罩偷看目標</button>
+          <button id="respinBtn" class="btn sub">🎲 重新旋轉目標</button>
+          <button id="newCardBtn" class="btn sub">🃏 換一張題目卡</button>
+        </div>
+        <div class="clue-row">
+          <input id="clueInput" type="text" maxlength="28" placeholder="輸入單一線索（例如：星巴克、週五下班、臭豆腐...）" />
+          <button id="lockClueBtn" class="btn">蓋上遮罩並給出線索 →</button>
+        </div>
+      </div>
+
+      <!-- Phase 2: Team Dialing -->
+      <div id="phaseTeam" class="phase-panel hidden">
+        <div class="clue-display">
+          <span class="clue-badge">感應者線索</span>
+          <strong id="activeClueText">—</strong>
+        </div>
+        <p class="prompt">
+          隊友討論中！直接拖曳 3D 轉盤上的紅色指針，或拖動下方精密滑桿對準光譜位置。
+        </p>
+        <div class="dial-controls">
+          <span id="leftEdgeLabel" class="edge-label left">左極端</span>
+          <input id="dialSlider" type="range" min="-86" max="86" step="0.5" value="0" />
+          <span id="rightEdgeLabel" class="edge-label right">右極端</span>
+        </div>
+        <div class="row center-row">
+          <span id="angleReadout" class="angle-pill">指針角度：0°</span>
+          <button id="lockDialBtn" class="btn">鎖定 3D 指針位置 →</button>
+        </div>
+      </div>
+
+      <!-- Phase 3: Opposing Team Left / Right -->
+      <div id="phaseOppose" class="phase-panel hidden">
+        <div class="clue-display">
+          <span class="clue-badge">線索：<span id="opposeClueText">—</span></span>
+        </div>
+        <p id="opposePrompt" class="prompt">
+          換敵隊出手！你們覺得真正的「4 分紅心」在目前紅色指針的哪一邊？
+        </p>
+        <div class="row center-row">
+          <button id="guessLeftBtn" class="btn side-btn left">◀ 偏左邊（LEFT）</button>
+          <button id="guessRightBtn" class="btn side-btn right">偏右邊（RIGHT）▶</button>
+        </div>
+        <div class="row center-row" style="margin-top:10px">
+          <button id="revealBtn" class="btn" disabled>打開 3D 遮罩揭曉分數！</button>
+        </div>
+      </div>
+
+      <!-- Phase 4: Reveal -->
+      <div id="phaseReveal" class="phase-panel hidden">
+        <div class="reveal-summary">
+          <h3 id="revealHeadline">命中 4 分紅心！</h3>
+          <p id="revealDetail" class="lead" style="margin:4px 0 12px"></p>
+        </div>
+        <div class="row center-row">
+          <button id="nextRoundBtn" class="btn">下一回合 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Victory Overlay -->
+  <div id="victoryModal" class="modal-backdrop">
+    <div class="modal-box glass">
+      <div class="eyebrow">TELEPATHY CHAMPION</div>
+      <h2 id="winnerTitle" class="winner-title">量子藍隊獲勝！</h2>
+      <p id="winnerSummary" class="lead"></p>
+      <div class="final-scores">
+        <div class="final-card">
+          <span id="winT1Name">藍隊</span>
+          <strong id="winT1Score">0</strong>
+        </div>
+        <div class="final-card">
+          <span id="winT2Name">紅隊</span>
+          <strong id="winT2Score">0</strong>
+        </div>
+      </div>
+      <div class="row center-row">
+        <button id="playAgainBtn" class="btn">再玩一局</button>
+        <a href="../../index.html" class="btn sub">返回遊戲大廳</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
