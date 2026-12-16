@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111d">
+<title>市場時間線｜金融事件派對桌遊</title>
+<style>
+:root{color-scheme:dark;--ink:#eef5ff;--muted:#a4b3c8;--gold:#f3c96a;--line:#ffffff25;--glass:#0c192875;--good:#67e8b1;--bad:#ff8585}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#07111d;color:var(--ink);font:15px/1.5 "Segoe UI","Noto Sans TC",system-ui,sans-serif}#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;background:radial-gradient(ellipse at 50% 0,#18334b,#07111d 70%)}.veil{position:fixed;inset:0;background:linear-gradient(120deg,#06101d75,#06101d55 55%,#08132270);z-index:-2;pointer-events:none}body.no-video .veil{background:radial-gradient(ellipse at 50% 0,#18334b99,#07111da8 72%)}header{position:sticky;top:0;z-index:5;padding:12px clamp(14px,4vw,48px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#07111da8;backdrop-filter:blur(18px)}h1,h2,p{margin-top:0}h1{font-size:18px;letter-spacing:.08em;margin:0;color:var(--gold)}.wrap{width:min(1120px,94vw);margin:24px auto 50px}.glass,.panel{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);box-shadow:0 20px 60px #0005}.setup{max-width:760px;margin:5vh auto;padding:clamp(20px,4vw,38px)}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:800}.lead{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{margin:12px 0}.field label{display:block;color:#cad5e5;font-size:13px;margin-bottom:6px}input,select,textarea,button{font:inherit}input[type=text],input[type=url],input[type=number],select,textarea{width:100%;background:#06111ed9;color:var(--ink);border:1px solid #ffffff2a;border-radius:11px;padding:11px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}input[type=file]{max-width:100%;color:var(--muted)}textarea{min-height:110px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:1px solid #ffdf8b88;background:linear-gradient(135deg,#f3c96a,#bc8234);color:#15202c;font-weight:850;padding:11px 18px;border-radius:12px;cursor:pointer;box-shadow:0 8px 24px #d99c3e29}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.sub{background:#142438d9;color:#e9f0f9;border-color:#ffffff2c;box-shadow:none}.btn.active{border-color:var(--gold);color:var(--gold);box-shadow:0 0 12px #f3c96a33}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.btn.small{font-size:13px;padding:8px 12px}.hint,.status{font-size:13px;color:var(--muted)}.divider{height:1px;background:var(--line);margin:21px 0}.game{display:none}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.scoreboard{display:flex;gap:9px;overflow:auto;margin-bottom:14px}.player{min-width:138px;padding:9px 13px;border:1px solid var(--line);border-radius:13px;background:#0c1928b8}.player.current{border-color:var(--gold);box-shadow:0 0 18px #f3c96a22}.player strong{display:block}.player small{color:var(--muted)}.table{padding:17px}.tablehead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.timeline{display:flex;align-items:center;gap:10px;padding:22px 5px 15px;min-height:290px;overflow-x:auto;scrollbar-color:#ffffff44 transparent}.slot{flex:0 0 38px;height:45px;border:1px dashed #f3c96a88;color:var(--gold);background:#f3c96a13;border-radius:22px;cursor:pointer;font-size:20px}.slot:hover,.slot.over{background:#f3c96a39}.card{flex:0 0 174px;height:242px;perspective:1000px;cursor:grab;user-select:none}.card:active{cursor:grabbing}.inner{height:100%;position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.75,.25,1)}.card.flipped .inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #ffffff42;border-radius:17px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(145deg,#174260c9,#102035ce);backdrop-filter:blur(16px);box-shadow:0 13px 30px #0006}.face:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:#65caff15;right:-60px;top:-70px}.back{transform:rotateY(180deg);background:linear-gradient(145deg,#664919dc,#172538d9)}.cat{font-size:11px;letter-spacing:.08em;color:var(--gold);font-weight:800;text-transform:uppercase}.title{position:relative;font-weight:780;font-size:16px;line-height:1.38}.art{font-size:34px;text-align:center;filter:drop-shadow(0 3px 8px #0008)}.logo-art{width:48px;height:48px;margin:2px auto;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#0004;border:1px solid #ffffff30}.card-logo{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}.year{font-size:26px;font-weight:900;color:#ffe5a1}.detail{font-size:12px;color:#e2e8f0;overflow:auto}.smalllink{font-size:12px;color:#a8d8ff;word-break:break-all}.card-image{display:block;width:100%;height:54px;object-fit:cover;border-radius:7px;border:1px solid #ffffff38}.card-image{display:block;width:100%;height:54px;object-fit:cover;border-radius:7px;border:1px solid #ffffff38}.hand-panel{padding:17px;margin-top:14px}.hand{display:flex;flex-wrap:wrap;gap:12px;overflow:visible;padding:8px 3px 15px}.handitem{flex:0 0 170px;position:relative;padding-top:7px}.handitem .card{width:100%;height:230px;flex:none;touch-action:none}.handitem.dragging{opacity:.45}.handitem.selected{transform:translateY(-5px);filter:drop-shadow(0 0 12px #f3c96a88)}.handitem.selected .face{border-color:var(--gold)}.prompt{min-height:25px;color:var(--gold)}.toast{position:fixed;z-index:12;inset:0;background:#030811eF;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}.toast.show{display:flex}.toastbox{max-width:480px}.reveal{position:fixed;z-index:10;inset:0;background:#030811cf;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}.reveal.show{display:flex}.revealbox{width:min(600px,96vw);padding:24px;text-align:center}.revealbox .card{margin:15px auto;cursor:default}.notice{padding:11px 14px;border-radius:12px;background:#112438b8;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.settings{display:none;padding:14px;margin:12px 0}.muted{color:var(--muted)}a{color:#a8d8ff}@media(max-width:650px){.grid{grid-template-columns:1fr}.topline{align-items:flex-start;flex-direction:column}.table{padding:12px}.timeline{min-height:270px}.card{flex-basis:150px;height:220px}.handitem{flex-basis:calc(50% - 7px)}.handitem .card{height:215px}.setup{margin:18px auto}header{padding:10px 14px}}
+/* Roomier insertion targets make both click placement and pointer drops forgiving. */
+.timeline{gap:8px;padding:18px 8px;scroll-padding-inline:20px;touch-action:pan-x}.slot{flex-basis:58px;height:210px;max-height:210px;flex-shrink:0;border-radius:15px;font-size:27px;position:relative;transition:background .16s,border-color .16s,transform .16s}.slot:after{content:'放這裡';position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font-size:10px;white-space:nowrap;color:#f3c96a99}.slot:hover,.slot.over{background:#f3c96a4d;border-color:var(--gold);transform:scale(1.03)}.timeline .card{flex-shrink:0}.hand-panel .tablehead span{max-width:60%;text-align:right}@media print{body *{visibility:hidden}#finale,#finale *{visibility:visible}#finale{position:absolute;inset:0;background:#fff;padding:0;color:#101826;overflow:visible}.finale-shell{background:#fff;color:#101826;box-shadow:none;border:0;width:100%;padding:0}.finale-event{background:#f5f7fa;border-color:#d6dce5;color:#101826;break-inside:avoid}.finale-event-title{color:#101826}.finale-meta,.finale-foot,.lead{color:#435267}.finale-actions{display:none}.finale-title{color:#775718}.finale-score-card{background:#fff;border-color:#ccd4df}.finale-score-card span{color:#435267}.finale-timeline:before{background:#c79b38}}
+.finale{position:fixed;z-index:20;inset:0;background:#030811ed;display:none;overflow:auto;padding:24px;backdrop-filter:blur(14px)}.finale.show{display:block}.finale-shell{width:min(1120px,100%);margin:0 auto;padding:clamp(18px,4vw,42px);background:linear-gradient(145deg,#12263bfa,#091321fa);border:1px solid #ffffff24;border-radius:24px;box-shadow:0 24px 90px #000b}.finale-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid #ffffff22;padding-bottom:22px}.finale-title{font-size:clamp(28px,5vw,48px);line-height:1.12;margin:6px 0 10px;color:#f5d58b}.finale-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.finale-score{display:flex;gap:10px;flex-wrap:wrap;padding:18px 0}.finale-score-card{min-width:150px;border:1px solid #ffffff22;border-radius:14px;padding:12px 16px;background:#ffffff08}.finale-score-card strong{display:block;font-size:18px}.finale-score-card span{font-size:13px;color:var(--muted)}.finale-timeline{position:relative;margin:14px 0 4px;padding:10px 0 10px 35px}.finale-timeline:before{content:'';position:absolute;left:11px;top:18px;bottom:18px;width:2px;background:linear-gradient(#f3c96a,#55b8d4,#9d85e8)}.finale-event{position:relative;margin:0 0 12px;padding:14px 16px;border:1px solid #ffffff1e;border-radius:14px;background:linear-gradient(110deg,#ffffff0c,#ffffff04);break-inside:avoid}.finale-event:before{content:'';position:absolute;left:-31px;top:20px;width:12px;height:12px;border:3px solid #111d2c;border-radius:50%;background:#f3c96a;box-shadow:0 0 0 2px #f3c96a66}.finale-event-head{display:flex;align-items:flex-start;gap:13px}.finale-year{flex:0 0 68px;color:#f3c96a;font-size:17px;font-weight:900;font-variant-numeric:tabular-nums}.finale-event-title{font-size:16px;font-weight:800}.finale-meta{margin:5px 0 0 81px;color:#b9c7d8;font-size:13px}.finale-media{display:flex;align-items:center;gap:13px;margin:12px 0 0 81px}.finale-thumb{display:block;flex:0 0 132px;width:132px;height:84px;overflow:hidden;border:1px solid #ffffff2b;border-radius:10px;background:#07111d}.finale-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}.finale-thumb:hover img{transform:scale(1.06)}.finale-links{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px}.finale-links a{color:#a8d8ff;text-decoration:none}.finale-links a:hover{text-decoration:underline;color:#e2f3ff}.finale-foot{border-top:1px solid #ffffff22;margin-top:20px;padding-top:13px;color:#91a1b6;font-size:12px;display:flex;justify-content:space-between;gap:12px}@media(max-width:650px){.finale{padding:8px}.finale-shell{padding:18px 14px;border-radius:18px}.finale-head{flex-direction:column}.finale-actions{justify-content:flex-start}.finale-meta{margin-left:0}.finale-media{margin-left:0;align-items:flex-start;flex-wrap:wrap}.finale-event-head{gap:8px}.slot{flex-basis:50px}.finale-foot{flex-direction:column}}
+</style></head>
+<body class="no-video"><video id="bgVideo" autoplay muted loop playsinline></video><div class="veil"></div>
+<header><h1>◈ 事件時間線</h1><div class="row"><span id="deckBadge" class="hint">金融事件典藏題庫</span><button class="btn sub small" id="settingsToggle" style="display:none">⚙ 設定</button></div></header>
+<main class="wrap">
+<section id="setup" class="setup glass"><div class="eyebrow">TIMELINE · PASS & PLAY</div><h2 style="font-size:clamp(26px,5vw,42px);margin:5px 0 8px">事件時間線</h2><p class="lead">把事件排回正確年代。出牌時只看事件，翻面後才揭曉年份與冷知識。</p>
+<div class="grid"><div class="field"><label for="playerCount">玩家人數（1–4）</label><select id="playerCount"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div><div class="field"><label for="initialCards">每人起始手牌</label><select id="initialCards"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div><div class="field"><label for="timeLimit">每回合限時</label><select id="timeLimit"><option value="0">不限時</option><option value="20" selected>20 秒</option><option value="30">30 秒</option><option value="45">45 秒</option></select></div></div><div id="names" class="grid"></div>
+<div class="field"><label>快速選擇內建題庫</label><div class="row"><button id="financeDeckBtn" class="btn sub small">金融市場典藏題庫</button><button id="entertainmentDeckBtn" class="btn sub small">影視娛樂 100 題（含美國影集）</button><button id="nostalgiaDeckBtn" class="btn sub small">台灣懷舊生活 200 題</button><button id="worldScienceDeckBtn" class="btn sub small">世界歷史與科學發明 62 題</button></div><p class="hint" style="margin:7px 0 0">可切換金融市場、影視娛樂、台灣懷舊生活，或世界歷史與科學發明題庫。</p></div><div class="field"><label>題庫分類（依目前題庫自動更新）</label><div class="row" id="categoryList"></div></div>
+<div class="divider"></div><div class="field"><label>匯入自訂題庫（CSV 或 JSON）</label><input id="deckFile" type="file" accept=".csv,.json,text/csv,application/json"><div class="row" style="margin-top:9px"><button id="downloadCsv" class="btn sub small">下載 CSV 範本</button><button id="resetDeck" class="btn sub small">還原內建題庫</button><span id="deckStatus" class="status">必填 category、title、year；可選 trivia、url、imageUrl、logoUrl</span></div></div>
+<div class="field"><label for="jsonPaste">或貼上 JSON 題庫</label><textarea id="jsonPaste" placeholder='[{"category":"台股","title":"事件名稱","year":2024,"trivia":"補充說明","url":"https://...","imageUrl":"https://example.com/image.jpg","logoUrl":"https://example.com/logo.png"}]'></textarea><button id="importJson" class="btn sub small">匯入貼上的 JSON</button></div><div class="notice">支援欄位：<b>category,title,year,trivia,url,imageUrl,logoUrl</b>。logoUrl 填直接圖片網址，會顯示在未揭曉卡片正面；imageUrl 與相關連結則在翻牌後顯示。內建題目會嘗試顯示對應品牌圖示。至少 8 張有效卡片。</div><div class="divider"></div><button id="start" class="btn" style="width:100%;font-size:17px">開始排時間線　→</button><p class="hint" style="margin:12px 0 0">離線可玩。建議桌機共玩或投影；1 人模式以連續答對數作挑戰。</p></section>
+<section id="game" class="game"><div id="settings" class="settings glass"><div class="grid"><div class="field"><label>背景影片網址</label><input id="videoUrl" type="url" value="https://videos.pexels.com/video-files/6617198/6617198-hd_1920_1080_25fps.mp4" placeholder="貼上可直接播放的 MP4／WebM 網址"><div class="row"><button id="applyUrl" class="btn sub small">套用網址</button><button id="clearVideo" class="btn sub small">還原溫馨短片</button></div></div><div class="field"><label>載入本機影片（MP4／WebM）</label><input id="videoFile" type="file" accept="video/mp4,video/webm,.mp4,.webm"><div class="field"><label><input id="sound" type="checkbox" checked> 開啟音效</label><label>背景遮罩濃度 <input id="shade" type="range" min="25" max="85" value="42"></label></div></div></div><p class="hint">預設使用 <a href="https://www.pexels.com/video/family-with-cat-in-front-of-fireplace-6617198/" target="_blank" rel="noopener">Pexels「壁爐旁的家庭與貓」溫馨短片</a>，長約 11 秒並循環播放。若改網址，請使用可直接播放的影片檔。</p></div>
+<div class="topline"><div><div class="eyebrow">CURRENT PLAYER</div><h2 id="turnLabel" style="margin:0">輪到玩家</h2></div><div class="toolbar"><button id="rules" class="btn sub small">遊戲說明</button><button id="restart" class="btn sub small">重新開始</button></div></div><div id="scoreboard" class="scoreboard"></div>
+<div class="table glass"><div class="tablehead"><span>時間軸｜左早右晚</span><span id="streak">連勝 0</span></div><p class="prompt" id="prompt">拖曳到時間軸任意位置即可插入；也可以先點手牌，再點「＋ 放這裡」。</p><div id="timeline" class="timeline"></div></div><div class="hand-panel glass"><div class="tablehead"><b>你的手牌</b><span id="handTip">拖到時間軸任意位置，或點牌後選「＋」</span></div><div id="hand" class="hand"></div><div class="row" style="margin-top:6px"><button id="hintBtn" class="btn sub small">年代提示</button><button id="betBtn" class="btn sub small">下注加倍：關</button><span id="timerLabel" class="hint"></span></div><p id="hintText" class="hint" style="margin:9px 0 0"></p></div></section>
+</main>
+<div id="pass" class="toast"><div class="toastbox"><div class="eyebrow">PASS THE DEVICE</div><h2 id="passTitle">交給下一位玩家</h2><p id="passText" class="lead">請把裝置交給下一位玩家。按下按鈕後再查看手牌。</p><button id="passGo" class="btn">我是下一位玩家</button></div></div>
+<div id="reveal" class="reveal"><div class="revealbox glass"><div class="eyebrow" id="resultLabel">揭曉年份</div><div id="revealCard"></div><h2 id="resultTitle"></h2><p id="resultText" class="lead"></p><button id="nextTurn" class="btn">繼續</button></div></div>
+<section id="finale" class="finale" aria-label="比賽結果"><div class="finale-shell"><div class="finale-head"><div><div class="eyebrow">FINAL RESULTS · COMPLETE TIMELINE</div><h2 class="finale-title" id="finaleTitle">本局時間線</h2><p class="lead" id="finaleSubtitle"></p></div><div class="finale-actions"><button id="downloadTimeline" class="btn">下載時間線 PNG</button><button id="printTimeline" class="btn sub">列印／另存 PDF</button><button id="playAgain" class="btn sub">再玩一局</button></div></div><div id="finaleScores" class="finale-score"></div><div class="tablehead"><strong>完整時間線</strong><span id="finaleCount"></span></div><div id="finaleTimeline" class="finale-timeline"></div><div class="finale-foot"><span>EVENT TIMELINE · 依年份由早至晚排列</span><span>Created with Timeline</span></div></div></section>
+<script>
+const starter=[
+{category:'台股',title:'台灣證券交易所正式成立',year:1961,trivia:'證交所成立後推動集中市場交易，台灣證券市場逐步制度化。'},
+{category:'台股',title:'台灣證券交易所開始集中交易',year:1962,trivia:'集中交易市場正式開市，台股有了今日熟悉的交易場所。'},
+{category:'全球科技',title:'Apple Computer 公司成立',year:1976,trivia:'Steve Jobs、Steve Wozniak 與 Ronald Wayne 共同創立公司。'},
+{category:'金融市場',title:'黑色星期一：道瓊工業指數單日暴跌',year:1987,trivia:'1987 年 10 月 19 日，道瓊單日下跌約 22.6%，成為史上著名股災。',url:'https://www.federalreservehistory.org/essays/stock-market-crash-of-1987'},
+{category:'全球科技',title:'台積電成立',year:1987,trivia:'張忠謀創立台積電，專業晶圓代工模式成為半導體產業的重要基礎。',url:'https://www.tsmc.com/english/aboutTSMC/company_profile'},
+{category:'全球科技',title:'NVIDIA 成立',year:1993,trivia:'公司由 Jensen Huang、Chris Malachowsky 與 Curtis Priem 創立。',url:'https://www.nvidia.com/en-us/about-nvidia/corporate-timeline/'},
+{category:'金融市場',title:'亞洲金融風暴爆發，泰銖放棄盯住美元',year:1997,trivia:'泰國於 7 月 2 日讓泰銖改採浮動匯率，區域金融危機迅速擴大。'},
+{category:'全球科技',title:'Google 搜尋引擎公司成立',year:1998,trivia:'Larry Page 與 Sergey Brin 在加州創立 Google。'},
+{category:'金融市場',title:'網路泡沫高峰後開始崩跌',year:2000,trivia:'NASDAQ 綜合指數於 3 月創高後大幅回落，科技股估值重新定價。'},
+{category:'商業里程碑',title:'Google 收購 YouTube',year:2006,trivia:'Google 宣布以約 16.5 億美元股票收購 YouTube。'},
+{category:'金融市場',title:'雷曼兄弟聲請破產',year:2008,trivia:'9 月 15 日的破產聲請成為全球金融危機的重要轉折。'},
+{category:'全球科技',title:'Facebook 收購 Instagram',year:2012,trivia:'Facebook 宣布以約 10 億美元收購 Instagram。'},
+{category:'全球科技',title:'Apple 市值首次突破一兆美元',year:2018,trivia:'Apple 成為首家達到一兆美元市值的美國上市公司。'},
+{category:'金融市場',title:'新冠疫情引發全球市場劇烈震盪',year:2020,trivia:'3 月美股在短時間內多次觸發熔斷機制。'},
+{category:'商業里程碑',title:'Tesla 市值突破一兆美元',year:2021,trivia:'股價大漲後市值跨越一兆美元門檻。'},
+{category:'全球科技',title:'ChatGPT 公開推出',year:2022,trivia:'OpenAI 於 11 月推出 ChatGPT 研究預覽版。',url:'https://openai.com/index/chatgpt/'},
+{category:'台股',title:'台股加權指數首次突破兩萬點',year:2024,trivia:'台股在 2024 年 3 月首度站上 20,000 點整數關卡。'},
+{category:'全球科技',title:'NVIDIA 市值超越 Microsoft，成為全球市值最高公司',year:2024,trivia:'NVIDIA 於 6 月短暫登上全球上市公司市值首位。'}
+];
+const entertainmentDeck=[
+{category:'電視史',title:'台灣電視公司（台視）正式開播',year:1962,trivia:'台視是台灣第一家商業無線電視台；開播日選在雙十節。',url:'https://tfai.openmuseum.tw/muse/digi_object/e84ea5469f82159ec05334d6501f9fe1'},
+{category:'電視史',title:'中國電視公司（中視）開播',year:1969,trivia:'中視加入後，台灣電視進入台視與中視競爭的新階段。',url:'https://tcmb.culture.tw/zh-tw/detail?id=702798&indexCode=Culture_Media'},
+{category:'電視史',title:'中華電視公司（華視）開播',year:1971,trivia:'華視加入後，台視、中視、華視形成熟悉的「老三台」時代。',url:'https://tcmb.culture.tw/zh-tw/detail?id=702798&indexCode=Culture_Media'},
+{category:'綜藝',title:'華視綜藝節目《週末派》開播',year:1985,trivia:'張小燕主持的青春綜藝節目，開場口號「清涼有勁，週末派 YA」成為流行語。',url:'https://www.cts.com.tw/about/milestones'},
+{category:'台灣電影',title:'《悲情城市》獲威尼斯影展金獅獎',year:1989,trivia:'侯孝賢執導，成為首部獲得威尼斯影展最高榮譽的台灣電影。',url:'https://www.cna.com.tw/culture/article/20200104w003'},
+{category:'音樂',title:'第一屆金曲獎舉行',year:1990,trivia:'首屆頒獎典禮在台北國父紀念館舉行，逐步成為華語音樂的重要獎項。',url:'https://www.rit.org.tw/index.php/our-business/2-7'},
+{category:'台灣電影',title:'《牯嶺街少年殺人事件》上映',year:1991,trivia:'楊德昌以四小時史詩篇幅描繪1960年代台北少年生活。',url:'https://ccsnews.ncl.edu.tw/FCNewsPeriod/Detail?qmaintype=04&qperiod=87'},
+{category:'台灣電影',title:'李安執導《喜宴》上映',year:1993,trivia:'電影以家庭喜劇包裝文化與身分議題，獲柏林影展金熊獎。'},
+{category:'台灣電影',title:'李安執導《飲食男女》上映',year:1994,trivia:'老朱每週日做一桌菜，成為許多觀眾對家庭電影的經典記憶。',url:'https://ccsnews.ncl.edu.tw/FCNewsPeriod/Detail?qmaintype=04&qperiod=87'},
+{category:'音樂',title:'周杰倫推出首張個人專輯《Jay》',year:2000,trivia:'首張專輯融合 R&B、嘻哈與中國風元素，開啟他的華語樂壇生涯。',url:'https://sonymusic.com.tw/news/jaychou20/'},
+{category:'台劇',title:'《流星花園》在華視首播',year:2001,trivia:'F4 與杉菜紅遍亞洲，台灣偶像劇由此打開海外市場。',url:'https://www.cts.com.tw/about/milestones'},
+{category:'綜藝',title:'《康熙來了》開播',year:2004,trivia:'蔡康永與徐熙娣以犀利又即興的訪談風格，留下大量經典片段。'},
+{category:'台灣電影',title:'周杰倫首度自編自導《不能說的·秘密》',year:2007,trivia:'校園愛情故事結合鋼琴對決與穿越設定，也成為周杰倫的導演處女作。',url:'https://www.tfai.org.tw/Content/TFI/PublicInfo/台灣電影年鑑2008年.pdf'},
+{category:'台灣電影',title:'《海角七號》上映，帶動國片熱潮',year:2008,trivia:'魏德聖執導的作品以恆春小鎮與樂團故事引發觀影熱潮。',url:'https://www.ey.gov.tw/state/181E881F469CCF98/defdc574-0d19-47eb-be47-1a4d9c274abc'},
+{category:'台灣電影',title:'《艋舺》上映',year:2010,trivia:'鈕承澤以艋舺街區與少年幫派故事，帶起新一波台灣商業片話題。',url:'https://www-ws.gov.taipei/001/Upload/430/relfile/41653/7561488/7042265b-b098-471c-a73a-3db412f18cd6.pdf'},
+{category:'台灣電影',title:'《那些年，我們一起追的女孩》上映',year:2011,trivia:'九把刀將青春暗戀拍成世代共同記憶，並在亞洲多地引發共鳴。',url:'https://www.taicca.tw/intelligence/industry_research/detail/34'},
+{category:'台劇',title:'《我可能不會愛你》首播',year:2011,trivia:'「李大仁」成為熱門角色名，作品也被翻拍成多國版本。',url:'https://www.yoosonn.com.tw/zh/CMS/in-time-with-you'},
+{category:'台灣電影',title:'棒球電影《KANO》上映',year:2014,trivia:'電影重現嘉義農林棒球隊打進甲子園的歷史故事。',url:'https://www.taicca.tw/intelligence/industry_research/detail/34'},
+{category:'台灣電影',title:'《我的少女時代》上映',year:2015,trivia:'校園青春喜劇喚起復古偶像與手寫情書記憶，票房也成功拓展海外市場。',url:'https://www.taicca.tw/intelligence/industry_research/detail/34'},
+{category:'台灣電影',title:'《大佛普拉斯》上映',year:2017,trivia:'黃信堯以黑白小人物視角與台語旁白，拍出帶有黑色幽默的社會寓言。'},
+{category:'台灣電影',title:'《誰先愛上他的》上映',year:2018,trivia:'徐譽庭、許智彥執導，以喜劇方式談家庭、愛與失落，入圍多項金馬獎。'},
+{category:'台劇',title:'《我們與惡的距離》首播',year:2019,trivia:'公視與串流平台共同推出，透過隨機殺人事件描寫受害者、加害者與媒體。',url:'https://about.pts.org.tw/pr/latestnews/article/3962'},
+{category:'台灣電影',title:'《陽光普照》上映',year:2019,trivia:'鍾孟宏以一個家庭面對少年犯罪與失落的故事，獲得廣泛討論。'},
+{category:'台灣電影',title:'《返校》電影版上映',year:2019,trivia:'改編自同名遊戲，將白色恐怖歷史與校園恐怖類型結合。'},
+{category:'台灣電影',title:'《刻在你心底的名字》上映',year:2020,trivia:'以解嚴前後的校園青春與初戀為背景，主題曲成為熱門傳唱歌曲。'},
+{category:'台灣電影',title:'《孤味》上映',year:2020,trivia:'以台南家庭與母女關係為核心，從同名短片發展成長片。',url:'https://d1sxuft6p376s6.cloudfront.net/files/2021_電視電影動畫產業.pdf'},
+{category:'台劇',title:'《華燈初上》第一季上線',year:2021,trivia:'林心如監製並主演，故事帶觀眾走進1980年代台北條通酒店文化。',url:'https://about.netflix.com/zh_tw/news/in-star-studded-light-the-night-a-unique-taipei-subculture-comes-alive'},
+{category:'台灣電影',title:'恐怖片《咒》上映',year:2022,trivia:'偽紀錄片形式與「祝福」互動設計，讓觀眾成為故事的一部分。',url:'https://taicca.tw/content/book_download_file?id=61'},
+{category:'台劇',title:'《模仿犯》在 Netflix 全球上線',year:2023,trivia:'改編自宮部美幸小說，是 Netflix 推出的台灣犯罪懸疑影集。',url:'https://about.netflix.com/zh_tw/news/crime-thriller-copycat-killer-to-premiere-worldwide-march-31'},
+{category:'台灣電影',title:'《關於我和鬼變成家人的那件事》上映',year:2023,trivia:'結合冥婚、警匪與喜劇元素，成為年度熱門台灣電影。'}
+];
+const entertainmentExtra70=[
+{category:'國際電影',title:'《白雪公主》上映，成為首部全長動畫長片',year:1937,trivia:'迪士尼首部全長動畫電影，成功證明動畫片也能撐起院線長片。'},
+{category:'美國影集',title:'《歡樂單身派對》（Seinfeld）首播',year:1989,trivia:'以紐約四位朋友的日常為題材，成為美國情境喜劇代表作。'},
+{category:'國際電影',title:'《星際大戰》首部曲上映',year:1977,trivia:'喬治盧卡斯打造的太空歌劇，開啟跨世代的科幻系列。'},
+{category:'美國影集',title:'《X檔案》首播',year:1993,trivia:'穆德與史卡利追查超自然事件，經典口號是「真相就在那裡」。'},
+{category:'國際電影',title:'《回到未來》上映',year:1985,trivia:'馬蒂搭乘 DeLorean 時光車回到1955年，展開跨世代冒險。'},
+{category:'國際電影',title:'宮崎駿《龍貓》上映',year:1988,trivia:'龍貓與貓巴士成為吉卜力工作室最具代表性的角色與意象。'},
+{category:'國際電影',title:'《小鬼當家》上映',year:1990,trivia:'凱文獨自在家對付竊賊，成為聖誕檔期常見的家庭喜劇。'},
+{category:'國際電影',title:'迪士尼《美女與野獸》上映',year:1991,trivia:'成為首部入圍奧斯卡最佳影片的動畫長片。'},
+{category:'國際電影',title:'《侏羅紀公園》上映',year:1993,trivia:'電腦特效與實體模型合作，讓銀幕上的恐龍栩栩如生。'},
+{category:'國際電影',title:'《獅子王》上映',year:1994,trivia:'辛巴的成長故事與歌曲《Circle of Life》風靡全球。'},
+{category:'國際電影',title:'《玩具總動員》上映',year:1995,trivia:'皮克斯作品成為首部完全以電腦動畫製作的長篇電影。'},
+{category:'國際電影',title:'《鐵達尼號》上映',year:1997,trivia:'傑克與蘿絲的愛情故事席捲全球，並刷新多項票房紀錄。'},
+{category:'國際電影',title:'《駭客任務》上映',year:1999,trivia:'「子彈時間」攝影效果成為動作片與流行文化的重要符號。'},
+{category:'國際電影',title:'《臥虎藏龍》全球上映',year:2000,trivia:'李安執導的武俠片以竹林打鬥與情感故事獲國際肯定。'},
+{category:'國際電影',title:'《哈利波特：神秘的魔法石》上映',year:2001,trivia:'J.K.羅琳筆下的魔法世界首次登上大銀幕。'},
+{category:'國際電影',title:'《魔戒首部曲：魔戒現身》上映',year:2001,trivia:'彼得傑克森展開中土世界三部曲，紐西蘭景色也成為電影亮點。'},
+{category:'美國影集',title:'醫療劇《急診室的春天》（ER）首播',year:1994,trivia:'以芝加哥急診室為背景，長年影響後續醫療影集的拍攝節奏。'},
+{category:'國際電影',title:'《黑暗騎士》上映',year:2008,trivia:'希斯萊傑飾演的小丑獲得奧斯卡最佳男配角。'},
+{category:'國際電影',title:'《阿凡達》上映',year:2009,trivia:'潘朵拉星球與3D視覺效果帶動全球觀影熱潮。'},
+{category:'國際電影',title:'《全面啟動》上映',year:2010,trivia:'夢境中的多層世界與旋轉陀螺結尾引發影迷熱烈討論。'},
+{category:'國際電影',title:'迪士尼《冰雪奇緣》上映',year:2013,trivia:'歌曲《Let It Go》成為全球傳唱的動畫電影主題曲。'},
+{category:'國際電影',title:'《星際效應》上映',year:2014,trivia:'克里斯多福諾蘭以太空探索與父女情感交織成科幻史詩。'},
+{category:'美國影集',title:'情境喜劇《宅男行不行》（The Big Bang Theory）首播',year:2007,trivia:'一群理工宅與鄰居佩妮的生活，讓科學笑料走進主流電視。'},
+{category:'美國影集',title:'《絕命毒師》（Breaking Bad）首播',year:2008,trivia:'高中化學老師華特白從製毒開始，一步步走向犯罪世界。'},
+{category:'國際電影',title:'新海誠《你的名字》上映',year:2016,trivia:'男女主角在夢境中交換身體，交織出跨越時間的相遇。'},
+{category:'國際電影',title:'皮克斯《可可夜總會》上映',year:2017,trivia:'墨西哥亡靈節文化與家族記憶，透過音樂和色彩呈現。'},
+{category:'國際電影',title:'《復仇者聯盟：無限之戰》上映',year:2018,trivia:'漫威電影宇宙多位英雄首次正面迎戰薩諾斯。'},
+{category:'國際電影',title:'《復仇者聯盟：終局之戰》上映',year:2019,trivia:'漫威電影宇宙前十年的故事在此迎來重要收束。'},
+{category:'國際電影',title:'奉俊昊《寄生上流》上映',year:2019,trivia:'成為首部獲得奧斯卡最佳影片的非英語電影。'},
+{category:'國際電影',title:'《鬼滅之刃劇場版：無限列車篇》上映',year:2020,trivia:'日本動畫電影以炎柱煉獄杏壽郎的故事創下亮眼票房。'},
+{category:'國際電影',title:'皮克斯《靈魂急轉彎》上映',year:2020,trivia:'爵士樂與靈魂世界交會，故事思考熱情與日常生活的意義。'},
+{category:'國際電影',title:'《蜘蛛人：無家日》上映',year:2021,trivia:'多個蜘蛛人電影世代同台，成為影迷熱議的彩蛋盛宴。'},
+{category:'國際電影',title:'《捍衛戰士：獨行俠》上映',year:2022,trivia:'湯姆克魯斯回歸駕駛艙，實景飛行拍攝帶來強烈臨場感。'},
+{category:'國際電影',title:'《媽的多重宇宙》上映',year:2022,trivia:'楊紫瓊穿梭多重宇宙，作品橫掃奧斯卡多項大獎。'},
+{category:'國際電影',title:'《Barbie芭比》上映',year:2023,trivia:'粉紅色視覺與現實世界冒險掀起「Barbenheimer」話題。'},
+{category:'國際電影',title:'《奧本海默》上映',year:2023,trivia:'克里斯多福諾蘭以傳記方式描寫原子彈研發與科學家的抉擇。'},
+{category:'國際電影',title:'《超級瑪利歐兄弟電影版》上映',year:2023,trivia:'任天堂經典遊戲角色首次以大型動畫電影形式登上全球院線。'},
+{category:'國際電影',title:'皮克斯《腦筋急轉彎2》上映',year:2024,trivia:'青春期新情緒「焦焦」加入，延續第一集的情緒冒險。'},
+{category:'國際電影',title:'《沙丘：第二部》上映',year:2024,trivia:'保羅在厄拉科斯星球與弗瑞曼人並肩，延續科幻史詩。'},
+{category:'美國影集',title:'《陰屍路》（The Walking Dead）首播',year:2010,trivia:'殭屍末日之下，倖存者如何建立新社群成為影集主軸。'},
+{category:'美國影集',title:'《芝麻街》首播',year:1969,trivia:'以布偶角色與短篇單元寓教於樂，成為長壽兒童節目。'},
+{category:'國際綜藝',title:'《週末夜現場》（Saturday Night Live）首播',year:1975,trivia:'現場喜劇、模仿短劇與音樂表演組成美國長壽綜藝節目。'},
+{category:'美國影集',title:'《辛普森家庭》正式影集首播',year:1989,trivia:'荷馬一家成為電視史上最知名的動畫家庭之一。'},
+{category:'美國影集',title:'《六人行》（Friends）首播',year:1994,trivia:'六位住在紐約的好友，陪伴觀眾走過十季生活與愛情。'},
+{category:'國際動畫',title:'《寶可夢》電視動畫在日本首播',year:1997,trivia:'小智與皮卡丘展開冒險，寶可夢迅速成為全球流行文化。'},
+{category:'國際動畫',title:'《海綿寶寶》首播',year:1999,trivia:'比奇堡海綿方塊與派大星的搞笑日常成為經典動畫。'},
+{category:'美國影集',title:'《黑道家族》首播',year:1999,trivia:'以黑幫首領兼顧家庭與心理諮商的生活，改寫電視劇敘事。'},
+{category:'國際競賽節目',title:'《美國偶像》首播',year:2002,trivia:'歌唱選秀透過觀眾投票決定去留，打造多位流行歌手。'},
+{category:'美國影集',title:'《LOST檔案》首播',year:2004,trivia:'空難倖存者受困神秘島嶼，以懸疑謎團吸引全球追劇。'},
+{category:'美國影集',title:'美版《辦公室瘋雲》首播',year:2005,trivia:'偽紀錄片拍攝方式呈現辦公室同事的荒謬日常。'},
+{category:'美國影集',title:'《冰與火之歌：權力遊戲》首播',year:2011,trivia:'奇幻史詩以多家族權力鬥爭與龐大世界觀風靡全球。'},
+{category:'美國影集',title:'Netflix《紙牌屋》首播',year:2013,trivia:'成為串流平台原創影集發展的重要代表作之一。'},
+{category:'美國影集',title:'Netflix《怪奇物語》首播',year:2016,trivia:'80年代復古氛圍、神秘實驗與友情冒險形成獨特風格。'},
+{category:'英國影集',title:'Netflix《王冠》首播',year:2016,trivia:'以戲劇方式重現英國女王伊莉莎白二世的統治年代。'},
+{category:'美國影集',title:'《曼達洛人》首播',year:2019,trivia:'星際大戰真人影集讓「尤達寶寶」迅速成為網路熱門角色。'},
+{category:'英美影集',title:'Netflix《柏捷頓家族：名門韻事》首播',year:2020,trivia:'攝政時代愛情故事搭配現代流行音樂弦樂改編，形成辨識度。'},
+{category:'韓國影集',title:'Netflix《魷魚遊戲》上線',year:2021,trivia:'生存競賽影集以韓國童年遊戲為靈感，成為全球現象級作品。'},
+{category:'美國影集',title:'Netflix《星期三》首播',year:2022,trivia:'珍娜奧蒂嘉飾演星期三亞當斯，角色舞蹈片段爆紅。'},
+{category:'美國影集',title:'《最後生還者》影集首播',year:2023,trivia:'改編自同名遊戲，描寫喬爾與艾莉在末日世界中的旅程。'},
+{category:'英國影集',title:'Netflix《馴鹿寶貝》上線',year:2024,trivia:'英國黑色喜劇影集改編自理查蓋德的個人舞台劇經歷。'},
+{category:'國際音樂',title:'伍茲塔克音樂節登場',year:1969,trivia:'三天的音樂節聚集數十萬觀眾，成為嬉皮與搖滾文化象徵。'},
+{category:'國際音樂',title:'麥可傑克森專輯《Thriller》發行',year:1982,trivia:'專輯同名歌曲的短片以電影規格拍攝，拓展流行音樂錄影帶形式。'},
+{category:'國際音樂',title:'Live Aid 全球慈善演唱會舉行',year:1985,trivia:'倫敦與費城同步舉辦，為衣索比亞饑荒募款。'},
+{category:'國際音樂',title:'Nirvana 發行專輯《Nevermind》',year:1991,trivia:'主打歌〈Smells Like Teen Spirit〉帶動另類搖滾進入主流。'},
+{category:'國際音樂',title:'Spice Girls 單曲〈Wannabe〉發行',year:1996,trivia:'英國女子團體以「Girl Power」形象席捲全球流行樂壇。'},
+{category:'國際音樂',title:'布蘭妮發行首支單曲〈...Baby One More Time〉',year:1998,trivia:'同名專輯與校園風格音樂錄影帶讓她迅速成為流行偶像。'},
+{category:'國際音樂',title:'碧昂絲推出個人首張專輯《Dangerously in Love》',year:2003,trivia:'專輯包含〈Crazy in Love〉，展開她的個人音樂生涯。'},
+{category:'國際音樂',title:'PSY〈江南Style〉音樂錄影帶全球爆紅',year:2012,trivia:'騎馬舞成為全球模仿熱潮，影片也創下YouTube里程碑。'},
+{category:'國際音樂',title:'韓國團體 BTS 出道',year:2013,trivia:'七人團體從韓國出發，逐步成為全球知名的K-pop團體。'},
+{category:'國際音樂',title:'韓國女子團體 BLACKPINK 出道',year:2016,trivia:'〈Whistle〉與〈Boombayah〉是團體出道作品中的雙主打歌。'}
+];
+const nostalgiaExtra100=[
+{category:'零食飲料',title:'黑松公司推出黑松沙士',year:1950,trivia:'台灣代表性的本土碳酸飲料之一，陪伴許多人的童年。'},
+{category:'家電生活',title:'大同電鍋問世',year:1960,trivia:'大同電鍋逐漸成為台灣家庭常見的炊煮家電。'},
+{category:'零食飲料',title:'乖乖推出椰子口味玉米棒',year:1968,trivia:'「乖乖」後來也成為台灣人熟悉的機台守護零食梗。'},
+{category:'家電生活',title:'大同寶寶成為品牌吉祥物',year:1969,trivia:'戴著安全帽的紅衣娃娃，成為台灣家喻戶曉的企業吉祥物。'},
+{category:'零食飲料',title:'王子麵上市',year:1970,trivia:'可以直接乾吃的調味麵體，成為許多人下課後的零嘴。'},
+{category:'零食飲料',title:'統一肉燥麵上市',year:1971,trivia:'台灣早期方便麵代表之一，開啟許多家庭的泡麵記憶。'},
+{category:'零食飲料',title:'統一多多上市',year:1977,trivia:'乳酸飲料以小瓶包裝販售，常出現在家庭冰箱和福利社。'},
+{category:'零食飲料',title:'維力炸醬麵上市',year:1978,trivia:'乾麵搭配炸醬包的吃法，成為台灣泡麵經典口味。'},
+{category:'零食飲料',title:'科學麵推出',year:1978,trivia:'餅狀麵體可直接捏碎當零食，也能泡來吃。'},
+{category:'便利商店',title:'統一超商引進首批 14 家 7-ELEVEN 門市',year:1979,trivia:'台灣便利商店零售業發展的重要起點。'},
+{category:'便利商店',title:'台灣第一家 7-ELEVEN「長安門市」開幕',year:1980,trivia:'位於台北市，便利商店逐漸成為台灣日常生活的一部分。'},
+{category:'飲食文化',title:'珍珠奶茶在台灣茶店推出販售',year:1987,trivia:'珍珠奶茶的起源說法不只一種，春水堂記錄其於 1987 年上市。',url:'https://www.chunshuitang.com.tw/article-detail/invent-bubble-milk-tea/'},
+{category:'速食餐飲',title:'麥當勞在台灣開出第一家餐廳',year:1984,trivia:'台北民生店開幕，台灣速食文化迎來新場景。',url:'https://www.mcdonalds.com/tw/zh-tw/about-us/brand-story.html'},
+{category:'速食餐飲',title:'肯德基進入台灣市場',year:1985,trivia:'炸雞桶、蛋撻與家庭聚餐，逐漸成為台灣速食記憶。'},
+{category:'速食餐飲',title:'漢堡王在台灣開設首店',year:1989,trivia:'美式連鎖漢堡品牌進入台灣速食市場。'},
+{category:'便利商店',title:'全家便利商店在台灣成立',year:1989,trivia:'全家首店於同年在台北車站商圈開幕。',url:'https://www.family.com.tw/Web_EnterPrise/page/information.aspx'},
+{category:'速食餐飲',title:'摩斯漢堡在台灣開出第一家店',year:1991,trivia:'台北南京東路店開幕，米漢堡成為品牌特色之一。',url:'https://www.mos.com.tw/invest/history.html'},
+{category:'交通生活',title:'台北捷運木柵線開始營運',year:1996,trivia:'台北捷運首條營運路線通車，改變都會通勤方式。'},
+{category:'交通生活',title:'台灣高速鐵路公司成立',year:1996,trivia:'高鐵工程與營運籌備由此展開，台灣西部長途交通後來大幅提速。'},
+{category:'逛街購物',title:'好市多在台灣開設首家賣場',year:1997,trivia:'高雄店開幕，大包裝採購與會員制賣場成為新鮮體驗。'},
+{category:'飲食文化',title:'星巴克在台灣開出第一家門市',year:1998,trivia:'台北天母門市開幕，外帶咖啡文化逐步普及。'},
+{category:'交通生活',title:'悠遊卡正式發行',year:2002,trivia:'先從台北捷運票證起步，後來逐漸擴展到公車與小額支付。'},
+{category:'交通生活',title:'台灣高鐵正式通車',year:2007,trivia:'台北至高雄的長途移動時間大幅縮短。'},
+{category:'交通生活',title:'台北市公共自行車 YouBike 上路',year:2009,trivia:'公共自行車讓短程接駁與河濱騎乘多了一種選擇。'},
+{category:'通訊網路',title:'台灣開始提供商用 4G LTE 服務',year:2014,trivia:'行動網路速度提升，影音串流與智慧型手機服務更普及。'},
+{category:'電玩玩具',title:'任天堂紅白機在日本推出',year:1983,trivia:'紅白機遊戲風潮透過親友、電玩店與水貨進入台灣童年。'},
+{category:'電玩玩具',title:'《俄羅斯方塊》首次推出',year:1984,trivia:'簡單的方塊堆疊玩法，後來登上掌上型遊戲機風靡全球。'},
+{category:'電玩玩具',title:'《超級瑪利歐兄弟》推出',year:1985,trivia:'橫向捲軸闖關遊戲，成為任天堂與家用主機的重要代表。'},
+{category:'電玩玩具',title:'任天堂 Game Boy 推出',year:1989,trivia:'可更換卡匣的掌上型主機，讓玩家把遊戲帶出家門。'},
+{category:'電玩玩具',title:'任天堂超級任天堂推出',year:1990,trivia:'16 位元主機與《超級瑪利歐世界》等遊戲留下深刻記憶。'},
+{category:'電玩玩具',title:'《快打旋風 II》推出',year:1991,trivia:'街機格鬥熱潮席捲遊樂場，角色與招式成為流行文化符號。'},
+{category:'電玩玩具',title:'索尼 PlayStation 在日本推出',year:1994,trivia:'光碟遊戲主機開啟 3D 家用遊戲的新時代。'},
+{category:'電玩玩具',title:'《精靈寶可夢 紅／綠》推出',year:1996,trivia:'收集、交換與對戰玩法帶動掌機遊戲熱潮。'},
+{category:'電玩玩具',title:'拓麻歌子電子雞推出',year:1996,trivia:'玩家要定時餵食與照顧，成為書包裡常見的電子玩具。'},
+{category:'電玩玩具',title:'索尼 PlayStation 2 推出',year:2000,trivia:'除了遊戲，DVD 播放功能也讓它進入許多客廳。'},
+{category:'電玩玩具',title:'任天堂 Nintendo DS 推出',year:2004,trivia:'雙螢幕與觸控筆操作，讓掌機遊戲出現不同玩法。'},
+{category:'電玩玩具',title:'任天堂 Wii 推出',year:2006,trivia:'體感控制器讓家人朋友站起來一起玩遊戲。'},
+{category:'電玩玩具',title:'任天堂 Switch 推出',year:2017,trivia:'可連接電視，也能拆下控制器作為隨身主機遊玩。'},
+{category:'生活科技',title:'Sony Walkman 隨身聽推出',year:1979,trivia:'卡帶隨身聽讓人可以在通勤與散步時聽自己的音樂。'},
+{category:'生活科技',title:'CD 音訊格式與播放器開始商業上市',year:1982,trivia:'數位光碟逐步取代黑膠與卡帶，成為音樂收藏主流。'},
+{category:'生活科技',title:'VHS 錄影帶格式問世',year:1976,trivia:'錄影機與出租店讓家庭可以錄下節目、租片回家看。'},
+{category:'生活科技',title:'Windows 95 正式推出',year:1995,trivia:'開始功能表與工作列成為許多人初識個人電腦的介面。'},
+{category:'通訊網路',title:'ICQ 即時通訊軟體推出',year:1996,trivia:'「喔喔聲」通知與數字帳號，成為早期網路聊天記憶。'},
+{category:'通訊網路',title:'MSN Messenger 推出',year:1999,trivia:'暱稱、表情符號與狀態訊息，陪伴許多人的放學後聊天時光。'},
+{category:'生活科技',title:'Nokia 3310 推出',year:2000,trivia:'耐用機身、可換面板與貪食蛇遊戲，成為經典手機印象。'},
+{category:'生活科技',title:'Apple iPod 推出',year:2001,trivia:'小型數位音樂播放器改變了攜帶與整理音樂的方式。'},
+{category:'生活科技',title:'Windows XP 正式推出',year:2001,trivia:'藍天綠丘桌布與熟悉的開機音樂，成為一代電腦共同記憶。'},
+{category:'通訊網路',title:'Facebook 正式推出',year:2004,trivia:'社群網站從校園起步，逐漸成為分享生活與聯絡朋友的平台。'},
+{category:'通訊網路',title:'YouTube 上線',year:2005,trivia:'網友開始大量上傳與分享短片，線上影音觀看方式改變。'},
+{category:'通訊網路',title:'LINE 在日本推出',year:2011,trivia:'貼圖與免費訊息逐漸成為台灣日常通訊的一部分。'},
+{category:'電玩玩具',title:'《楓之谷》在台灣正式營運',year:2005,trivia:'橫向捲軸線上遊戲帶動組隊練功與公會社交熱潮。'},
+{category:'通訊網路',title:'台灣 PTT 批踢踢實業坊成立',year:1995,trivia:'BBS 看板與推文文化，長年影響台灣網路社群討論方式。'},
+{category:'生活科技',title:'Apple 在美國推出第一代 iPhone',year:2007,trivia:'多點觸控螢幕與行動上網，重新定義智慧型手機使用方式。'},
+{category:'生活科技',title:'iPhone 正式在台灣上市',year:2008,trivia:'智慧型手機與行動應用程式在台灣逐步普及。'},
+{category:'通訊網路',title:'Instagram 推出',year:2010,trivia:'以手機拍照、濾鏡與照片分享為核心的社群服務問世。'},
+{category:'電玩玩具',title:'《Minecraft》正式推出',year:2011,trivia:'方塊世界讓玩家自由採集、建造與探索。'},
+{category:'電玩玩具',title:'《Candy Crush Saga》推出',year:2012,trivia:'三消玩法與關卡制讓手機遊戲成為通勤消遣。'},
+{category:'生活科技',title:'Apple Pay 在台灣上線',year:2017,trivia:'手機與手錶感應支付開始進入日常消費場景。'},
+{category:'生活科技',title:'台灣正式開放 5G 商用服務',year:2020,trivia:'新一代行動網路開始部署，手機上網邁入 5G 時代。'},
+{category:'家電生活',title:'台灣電視開始進入彩色電視時代',year:1969,trivia:'彩色節目播送逐漸改變家庭收看電視的視覺體驗。'},
+{category:'交通生活',title:'台北 101 舉行跨年煙火與開幕活動',year:2004,trivia:'摩天大樓成為台北地標，跨年煙火轉播也成為年度景象。'},
+{category:'交通生活',title:'桃園機場捷運全線通車',year:2017,trivia:'機場與台北市區間新增直達軌道運輸選擇。'},
+{category:'逛街購物',title:'台北地下街開幕',year:2000,trivia:'連接台北車站周邊的地下商場，聚集模型、電玩與生活用品店。'},
+{category:'逛街購物',title:'台北西門町徒步區正式成立',year:1999,trivia:'街頭表演、電影街與商店讓西門町成為年輕人熱門去處。'},
+{category:'飲食文化',title:'台北市政府舉辦第一屆台北燈會',year:1997,trivia:'燈會活動後來成為農曆新年期間的城市節慶之一。'},
+{category:'交通生活',title:'台北捷運淡水線全線通車',year:1997,trivia:'淡水河岸、北投與市中心有了更直接的大眾運輸連結。'},
+{category:'便利商店',title:'台灣便利商店開始普及代收服務',year:1990,trivia:'繳費、寄取貨等服務讓超商不再只是買飲料和零食的地方。'},
+{category:'零食飲料',title:'珍珠奶茶開始在台灣茶飲店流行',year:1986,trivia:'春水堂記錄其於 1986 年發明珍珠奶茶，隔年推出販售。',url:'https://www.chunshuitang.com.tw/history/1983-1990/'},
+{category:'飲食文化',title:'台灣連鎖披薩外送市場興起',year:1986,trivia:'披薩外送逐漸成為家庭聚會與週末晚餐的新選項。'},
+{category:'家電生活',title:'台灣家庭開始普及錄影機與錄影帶出租',year:1980,trivia:'錄影帶出租店讓電影、卡通與錄下的電視節目可以帶回家看。'},
+{category:'家電生活',title:'卡拉 OK 伴唱機進入台灣家庭與餐廳',year:1980,trivia:'伴唱帶與點歌機讓唱歌成為聚餐和家庭娛樂活動。'},
+{category:'生活科技',title:'台灣家庭開始普及家用電話',year:1970,trivia:'電話裝機逐漸擴展，固定電話成為家庭聯絡親友的重要工具。'},
+{category:'交通生活',title:'台灣高速公路中山高全線通車',year:1978,trivia:'西部主要城市間的公路交通更為連貫。'},
+{category:'交通生活',title:'台灣鐵路西部幹線完成電氣化',year:1979,trivia:'電氣化改善列車運轉效率，鐵路成為西部往返的重要方式。'},
+{category:'逛街購物',title:'台北市立動物園遷至木柵新園區',year:1986,trivia:'新園區提供較大的動物活動空間，也成為親子出遊熱門地點。'},
+{category:'飲食文化',title:'台灣夜市觀光逐漸成為旅遊特色',year:1980,trivia:'各地夜市將小吃、遊戲攤位與日常採買融合成夜間生活風景。'},
+{category:'電玩玩具',title:'大型電玩遊樂場在台灣城市興起',year:1980,trivia:'投幣式街機讓玩家聚在店內挑戰格鬥、射擊與賽車遊戲。'},
+{category:'生活科技',title:'台灣家庭開始接觸個人電腦',year:1980,trivia:'家用電腦與電腦補習班逐步進入家庭和學習生活。'},
+{category:'通訊網路',title:'台灣網際網路正式連線',year:1991,trivia:'學術網路連線開啟台灣早期網路發展，之後逐步走入一般家庭。'},
+{category:'通訊網路',title:'台灣撥接上網與入口網站風潮興起',year:1997,trivia:'數據機連線聲與入口網站，成為許多人初次上網的日常記憶。'},
+{category:'通訊網路',title:'Google 搜尋服務推出',year:1998,trivia:'搜尋引擎讓網路資訊的查找方式變得更簡單。'},
+{category:'生活科技',title:'Windows 98 正式推出',year:1998,trivia:'家用電腦普及時期常見的作業系統之一。'},
+{category:'生活科技',title:'Windows 7 正式推出',year:2009,trivia:'許多使用者從 Windows XP 換機後，長期使用這一代系統。'},
+{category:'通訊網路',title:'台灣智慧型手機社群與行動上網普及',year:2010,trivia:'手機逐步從通話工具，變成拍照、導航、社交與娛樂中心。'},
+{category:'生活科技',title:'平板電腦 iPad 推出',year:2010,trivia:'大尺寸觸控螢幕讓閱讀、看影片與輕量上網多了新選擇。'},
+{category:'電玩玩具',title:'《Pokémon GO》推出',year:2016,trivia:'結合手機定位與擴增實境，玩家走到戶外捕捉寶可夢。'},
+{category:'電玩玩具',title:'《動物森友會：新 horizons》推出',year:2020,trivia:'無人島生活與朋友互訪，在居家時期成為熱門休閒遊戲。'},
+{category:'生活科技',title:'台灣公共自行車電子票證租借普及',year:2012,trivia:'YouBike 擴大服務後，悠遊卡租車成為台北通勤與休閒方式之一。'},
+{category:'飲食文化',title:'台灣珍珠奶茶店開始大量展店',year:1990,trivia:'手搖飲品店逐步進入街區與校園周邊，成為日常消費選項。'},
+{category:'便利商店',title:'便利商店開始提供 ATM 與多元生活服務',year:1990,trivia:'超商從零售店轉型成可提款、繳費、寄件的社區服務據點。'},
+{category:'家電生活',title:'微波爐逐漸進入台灣家庭',year:1980,trivia:'加熱剩菜與快速料理變得方便，常被視為現代廚房家電。'},
+{category:'逛街購物',title:'大型購物中心開始在台灣各地發展',year:1990,trivia:'結合購物、餐飲、影城與遊樂設施，成為假日家庭活動地點。'},
+{category:'飲食文化',title:'台灣早餐店豆漿與蛋餅成為日常組合',year:1980,trivia:'中西式早餐店在住宅區與學校附近普及，形成熟悉的早晨風景。'},
+{category:'生活科技',title:'數位相機開始進入一般消費市場',year:1995,trivia:'照片可以直接在螢幕查看，逐步改變底片沖洗的拍照習慣。'},
+{category:'生活科技',title:'DVD 影碟進入家庭影音市場',year:1997,trivia:'畫質與容量提升，租片店的 DVD 牆成為客廳娛樂的一部分。'},
+{category:'通訊網路',title:'台灣社群網站無名小站成立',year:1999,trivia:'個人網誌、相簿與留言板，成為早期網路交友和分享生活的平台。'},
+{category:'通訊網路',title:'台灣社群網站無名小站關閉',year:2013,trivia:'相簿搬家與網誌回憶，讓許多使用者懷念部落格時代。'},
+{category:'零食飲料',title:'台灣珍珠奶茶成為國際知名飲品',year:2000,trivia:'手搖飲品牌與海外店家增加，珍珠奶茶逐漸成為台灣代表性飲品。'},
+{category:'交通生活',title:'台灣電子票證開始擴展到超商與小額消費',year:2004,trivia:'感應式票卡逐漸從搭車工具延伸為日常付款方式。'},
+{category:'生活科技',title:'智慧型手機開始大量取代功能型手機',year:2010,trivia:'觸控螢幕與應用程式改變了手機上網、拍照和娛樂的方式。'}
+];
+const worldScienceDeck=[
+{category:'科學發明',title:'東漢蔡倫改進造紙術',year:105,trivia:'蔡倫總結前人經驗改良造紙工藝，使紙張成為便於書寫與流傳的材料。'},
+{category:'科學發明',title:'北宋畢昇發明泥活字印刷術',year:1041,trivia:'活字可重複排版使用，大幅提升書籍複製效率。'},
+{category:'科學發明',title:'古騰堡打造歐洲金屬活字印刷機',year:1440,trivia:'金屬活字與油墨印刷加速文藝復興與科學知識在歐洲傳播。'},
+{category:'世界歷史',title:'哥倫布船隊抵達美洲',year:1492,trivia:'大西洋航線開啟歐洲與美洲之間的大規模交流與歷史轉折。'},
+{category:'世界歷史',title:'麥哲倫船隊完成人類首次環球航行',year:1522,trivia:'歷時三年航行證實地球可由海路環繞一週。'},
+{category:'科學發明',title:'哥白尼發表《天體運行論》提出日心說',year:1543,trivia:'提出太陽位於宇宙中心的概念，開啟近代天文學革命。'},
+{category:'太空探索',title:'伽利略用自製望遠鏡發現木星四顆衛星',year:1610,trivia:'直接觀測證明並非所有天體都繞著地球運轉。'},
+{category:'醫學突破',title:'威廉·哈維發表人體血液循環理論',year:1628,trivia:'系統性闡明心臟如同幫浦推動血液在體內循環。'},
+{category:'科學發明',title:'牛頓出版《自然哲學的數學原理》',year:1687,trivia:'提出三大運動定律與萬有引力定律，奠定古典力學基礎。'},
+{category:'能源與交通',title:'瓦特獲得分離冷凝器蒸汽機專利',year:1769,trivia:'大幅提升蒸汽機熱效率，成為工業革命的核心動力來源。'},
+{category:'世界歷史',title:'美國發表《獨立宣言》',year:1776,trivia:'十三個殖民地宣告獨立，並提出天賦人權等現代憲政理念。'},
+{category:'世界歷史',title:'法國大革命攻占巴士底監獄',year:1789,trivia:'成為歐洲君主專制瓦解與現代民主政治發展的重要里程碑。'},
+{category:'醫學突破',title:'愛德華·詹納成功實施牛痘疫苗接種',year:1796,trivia:'開創現代免疫學與疫苗預防傳染病的先河。'},
+{category:'科學發明',title:'伏打發明「伏打堆」化學電池',year:1800,trivia:'人類首度獲得穩定持續的直流電源，推動電化學與電學研究。'},
+{category:'能源與交通',title:'斯蒂芬森「火箭號」蒸汽機車問世',year:1829,trivia:'確立鐵路蒸汽機車的工程架構，帶動近代鐵道運輸時代。'},
+{category:'科學發明',title:'法拉第發現電磁感應定律',year:1831,trivia:'揭示磁場變化可產生電流，奠定發電機與電力時代的理論基礎。'},
+{category:'科學發明',title:'莫爾斯首次公開展示長距離有線電報',year:1844,trivia:'透過電訊號即時傳遞訊息，徹底改變遠距離通訊速度。'},
+{category:'醫學突破',title:'南丁格爾赴克里米亞推動現代護理制度',year:1854,trivia:'導入衛生統計與病房照護規範，大幅降低傷兵死亡率。'},
+{category:'科學發明',title:'達爾文出版《物種起源》提出演化論',year:1859,trivia:'以天擇機制解釋生物多樣性與物種演化。'},
+{category:'醫學突破',title:'巴斯德提出微生物致病論與巴氏殺菌法',year:1864,trivia:'證實細菌來自外界微生物並建立加熱滅菌方法。'},
+{category:'世界歷史',title:'蘇伊士運河正式通航',year:1869,trivia:'連接地中海與紅海，大幅縮短歐亞之間的海運航程。'},
+{category:'科學發明',title:'門得列夫發表化學元素週期表',year:1869,trivia:'依原子量與化學性質排列元素，並成功預測未知元素存在。'},
+{category:'科學發明',title:'貝爾獲得電話專利並完成首次通話',year:1876,trivia:'讓人類聲音得以透過電線即時傳送到遠方。'},
+{category:'科學發明',title:'愛迪生展示實用長壽白熾電燈泡',year:1879,trivia:'改良燈絲材料並結合供電系統，推動電燈走入家庭與城市。'},
+{category:'能源與交通',title:'卡爾·賓士申請汽油動力汽車專利',year:1886,trivia:'三輪內燃機汽車被公認為現代汽車工業的起點。'},
+{category:'世界歷史',title:'巴黎艾菲爾鐵塔落成開放',year:1889,trivia:'為世界博覽會興建的鋼鐵高塔，展現工業時代結構工程突破。'},
+{category:'醫學突破',title:'倫琴發現 X 光並拍出首張骨骼影像',year:1895,trivia:'開啟非侵入式醫學影像診斷時代，倫琴也成為首屆諾貝爾物理獎得主。'},
+{category:'世界歷史',title:'第一屆現代奧林匹克運動會在雅典舉行',year:1896,trivia:'古希臘奧運精神於現代復興，成為全球性綜合運動盛會。'},
+{category:'科學發明',title:'居禮夫婦發現放射性元素釙與鐳',year:1898,trivia:'開啟原子物理與放射化學研究，瑪麗·居禮也是首位兩度獲諾貝爾獎的科學家。'},
+{category:'能源與交通',title:'萊特兄弟完成首次受控動力飛行',year:1903,trivia:'在北卡羅來納州試飛成功，揭開人類航空時代序幕。'},
+{category:'科學發明',title:'愛因斯坦發表狹義相對論',year:1905,trivia:'提出光速不變與質能等價公式 E=mc²，改寫現代物理學。'},
+{category:'世界歷史',title:'鐵達尼號首航撞擊冰山沉沒',year:1912,trivia:'海難促使國際社會制定更嚴格的海上人命安全與無線電值守規範。'},
+{category:'世界歷史',title:'巴拿馬運河正式通航',year:1914,trivia:'打通太平洋與大西洋航道，重塑全球海運與貿易路線。'},
+{category:'醫學突破',title:'亞歷山大·弗萊明發現盤尼西林',year:1928,trivia:'青黴素的發現開啟抗生素時代，拯救無數細菌感染患者。'},
+{category:'太空探索',title:'愛德溫·哈伯發表宇宙膨脹觀測證據',year:1929,trivia:'發現星系紅移與距離成正比，為大爆炸宇宙論提供關鍵依據。'},
+{category:'科學發明',title:'通用電子計算機 ENIAC 正式公開',year:1946,trivia:'使用上萬支真空管進行高速運算，成為現代電子電腦的重要起點。'},
+{category:'世界歷史',title:'《聯合國憲章》生效，聯合國正式成立',year:1945,trivia:'二戰後各國建立多邊國際組織，致力維持國際和平與合作。'},
+{category:'科學發明',title:'貝爾實驗室發明電晶體',year:1947,trivia:'固態半導體元件取代笨重真空管，奠定現代微電子與晶片基礎。'},
+{category:'醫學突破',title:'華生與克里克發表 DNA 雙螺旋結構',year:1953,trivia:'結合富蘭克林的 X 光繞射證據，揭開遺傳物質複製的分子機制。'},
+{category:'太空探索',title:'蘇聯發射人類首顆人造衛星史普尼克一號',year:1957,trivia:'開啟美蘇太空競賽與人類衛星通訊時代。'},
+{category:'太空探索',title:'尤里·加加林成為首位進入太空的人類',year:1961,trivia:'搭乘東方一號繞行地球一圈，證明人類可於太空中存活。'},
+{category:'世界歷史',title:'馬丁·路德·金恩發表〈我有一個夢〉演說',year:1963,trivia:'在華盛頓林肯紀念堂前呼籲種族平等，成為民權運動經典時刻。'},
+{category:'能源與交通',title:'日本東海道新幹線正式通車',year:1964,trivia:'全球首條現代化高速鐵路營運，最高時速突破 200 公里。'},
+{category:'太空探索',title:'阿波羅 11 號完成人類首次登月',year:1969,trivia:'阿姆斯壯踏上月球表面，寫下人類太空探索史的重要一頁。'},
+{category:'科學發明',title:'ARPANET 完成首次跨校電腦網路連線',year:1969,trivia:'分封交換網路試驗成功，成為今日網際網路的前身。'},
+{category:'醫學突破',title:'電腦斷層掃描（CT）首次應用於臨床診斷',year:1971,trivia:'讓醫師能以三維斷層影像精準觀察人體內部器官。'},
+{category:'太空探索',title:'航海家一號與二號發射探索外太陽系',year:1977,trivia:'陸續飛掠木星、土星等行星，並攜帶地球金唱片飛向星際空間。'},
+{category:'醫學突破',title:'世界首位試管嬰兒在英國誕生',year:1978,trivia:'體外受精技術成功應用於人類生殖醫學。'},
+{category:'醫學突破',title:'世界衛生組織宣布全球根除天花',year:1980,trivia:'成為人類史上首個透過疫苗完全消滅的致命傳染病。'},
+{category:'太空探索',title:'哥倫比亞號完成首次太空梭軌道飛行',year:1981,trivia:'可重複使用的有翼太空載具正式投入太空任務。'},
+{category:'世界歷史',title:'柏林圍牆倒塌',year:1989,trivia:'東西德分隔象徵瓦解，加速冷戰結束與歐洲統合進程。'},
+{category:'科學發明',title:'提姆·柏內茲-李提出全球資訊網（WWW）構想',year:1989,trivia:'提出超連結網頁與瀏覽器架構，讓網際網路走向大眾。'},
+{category:'太空探索',title:'哈伯太空望遠鏡發射進入軌道',year:1990,trivia:'擺脫大氣層干擾，傳回無數高解析深空星系影像。'},
+{category:'醫學突破',title:'世界首隻複製哺乳動物「桃莉羊」誕生',year:1996,trivia:'以體細胞核轉植技術培育出健康羊隻，引發生命科學熱烈討論。'},
+{category:'太空探索',title:'國際太空站首個軌道模組發射升空',year:1998,trivia:'多國合作打造的低地球軌道長期研究基地正式啟動組裝。'},
+{category:'醫學突破',title:'人類基因組計畫完成定序',year:2003,trivia:'繪製出約 30 億個鹼基對的人類基因藍圖，推動精準醫療發展。'},
+{category:'科學發明',title:'歐洲核子研究組織啟動大型強子對撞機（LHC）',year:2008,trivia:'世界最大粒子對撞機投入運轉，後來於 2012 年發現希格斯玻色子。'},
+{category:'醫學突破',title:'CRISPR-Cas9 基因編輯技術論文發表',year:2012,trivia:'如同分子剪刀般精準編輯 DNA，徹底革新基因工程研究。'},
+{category:'太空探索',title:'LIGO 首次直接偵測到重力波',year:2015,trivia:'證實愛因斯坦百年預言，開啟以重力波觀測宇宙的新窗口。'},
+{category:'太空探索',title:'事件視界望遠鏡公布人類首張黑洞影像',year:2019,trivia:'串聯全球多座電波望遠鏡，拍下 M87 星系中心超大質量黑洞陰影。'},
+{category:'太空探索',title:'毅力號探測車登陸火星並試飛「機智號」',year:2021,trivia:'首次在地球以外的行星實現動力控制飛行。'},
+{category:'太空探索',title:'韋伯太空望遠鏡公布首張全彩深空影像',year:2022,trivia:'紅外線觀測能力揭開早期宇宙星系與系外行星大氣奧秘。'}
+];
+let deck=starter.map((x,i)=>({...x,id:i})),players=[],turn=0,hand=[],timeline=[],selected=null,pending=null,streak=0,round=0,videoObject=null,audioCtx,timeLimit=20,timeLeft=20,turnTimer=null,betActive=false,hintFor=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sound(type){if(!$('#sound').checked)return;try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.type='sine';let seq=type==='good'?[523,659,784]:type==='bad'?[220,165]:type==='flip'?[440,660]:[620];seq.forEach((f,i)=>{o.frequency.setValueAtTime(f,audioCtx.currentTime+i*.11);g.gain.setValueAtTime(.0001,audioCtx.currentTime+i*.11);g.gain.exponentialRampToValueAtTime(.08,audioCtx.currentTime+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+i*.11+.12)});o.start();o.stop(audioCtx.currentTime+seq.length*.12)}catch{}}
+function renderNames(){let n=+$('#playerCount').value;$('#names').innerHTML=Array.from({length:n},(_,i)=>`<div class="field"><label>玩家 ${i+1} 名稱</label><input type="text" class="pname" value="玩家 ${i+1}" maxlength="14"></div>`).join('')}
+$('#playerCount').onchange=renderNames;renderNames();
+function parseCSV(text){let rows=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'&&q&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}else cell+=c}row.push(cell);if(row.some(x=>x.trim()))rows.push(row);let keys=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,(r[i]||'').trim()])))}
+function normalize(data){if(!Array.isArray(data))throw Error('題庫必須是 JSON 陣列');const clean=data.map((x,i)=>{let url=String(x.url||'').trim(),imageUrl=String(x.imageUrl||x.image_url||x.image||'').trim(),logoUrl=String(x.logoUrl||x.logo_url||'').trim();for(let key of ['url','imageUrl','logoUrl']){let value=key==='url'?url:key==='imageUrl'?imageUrl:logoUrl;try{if(value&&!['http:','https:'].includes(new URL(value).protocol))value=''}catch{value=''}if(key==='url')url=value;else if(key==='imageUrl')imageUrl=value;else logoUrl=value}return{id:'c'+i,category:String(x.category||'其他').trim(),title:String(x.title||'').trim(),year:Number(String(x.year||'').replace(/^\uFEFF/,'').slice(0,4)),trivia:String(x.trivia||''),url,imageUrl,logoUrl}}).filter(x=>x.title&&Number.isFinite(x.year)&&x.year>0);if(clean.length<8)throw Error('有效題目至少需要 8 張（需有 title 和 year）');return clean}
+function yearVal(c){return Number(String(c.year).slice(0,4))}function cardEl(c,faceUp=true,small=false){let art=c.category==='台股'?'▤':c.category==='金融市場'?'⌁':c.category==='全球科技'?'◈':'✦';return `<div class="card ${faceUp?'flipped':''} ${small?'tiny':''}" data-id="${esc(c.id)}" ${!faceUp?'draggable="true"':''}><div class="inner"><div class="face front"><div class="cat">${esc(c.category)}</div><div class="art">${art}</div><div class="title">${esc(c.title)}</div><div class="hint">市場事件卡</div></div><div class="face back"><div class="cat">${esc(c.category)} · TIMELINE</div><div class="year">${esc(c.year)} 年</div><div class="title">${esc(c.title)}</div><div class="detail">${esc(c.trivia||'')}</div>${c.imageUrl?`<img class="card-image" src="${esc(c.imageUrl)}" alt="事件相關圖片" loading="lazy" onerror="this.hidden=true">`:''}${c.imageUrl?`<img class="card-image" src="${esc(c.imageUrl)}" alt="事件相關圖片" loading="lazy" onerror="this.hidden=true">`:''}${c.url?`<a class="smalllink" href="${esc(c.url)}" target="_blank" rel="noopener">延伸閱讀 ↗ ${esc(new URL(c.url).hostname)}</a>`:''}</div></div></div>`}
+function renderCategories(){let cats=[...new Set(deck.map(c=>c.category))];$('#categoryList').innerHTML=cats.map(c=>`<label><input type="checkbox" class="category" value="${esc(c)}" checked> ${esc(c)}</label>`).join('')}
+renderCategories();
+function setDeck(d,label){deck=normalize(d);renderCategories();$('#deckBadge').textContent=label||`自訂題庫 · ${deck.length} 張`;$('#deckStatus').textContent=`已載入 ${deck.length} 張有效題目`;$('#deckStatus').style.color='var(--good)'}
+$('#deckFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let t=await f.text(),d=f.name.toLowerCase().endsWith('.csv')?parseCSV(t):JSON.parse(t);setDeck(d,`${f.name} · ${normalize(d).length} 張`)}catch(err){$('#deckStatus').textContent='匯入失敗：'+err.message;$('#deckStatus').style.color='var(--bad)'}};
+$('#importJson').onclick=()=>{try{setDeck(JSON.parse($('#jsonPaste').value),'自訂 JSON · '+JSON.parse($('#jsonPaste').value).length+' 張')}catch(e){$('#deckStatus').textContent='JSON 匯入失敗：'+e.message;$('#deckStatus').style.color='var(--bad)'}};
+$('#resetDeck').onclick=()=>{deck=starter.map((x,i)=>({...x,id:i}));renderCategories();$('#deckBadge').textContent='金融事件典藏題庫';$('#deckStatus').textContent='已還原內建題庫'};
+$('#financeDeckBtn').onclick=()=>{$('#resetDeck').click()};
+$('#entertainmentDeckBtn').onclick=()=>{setDeck([...entertainmentDeck,...entertainmentExtra70],'影視娛樂 · 100 題（含美國影集）');$('#deckStatus').textContent='已載入 100 題影視娛樂題庫；分類包含美國影集。'};
+$('#nostalgiaDeckBtn').onclick=()=>{setDeck([...entertainmentDeck,...entertainmentExtra70,...nostalgiaExtra100],'台灣懷舊生活 · 200 題');$('#deckStatus').textContent='已載入 200 題台灣懷舊生活題庫；可在分類選項中挑選想玩的主題。'};
+$('#worldScienceDeckBtn').onclick=()=>{setDeck(worldScienceDeck,'世界歷史與科學發明 · 62 題');$('#deckStatus').textContent='已載入 62 題世界歷史與科學發明題庫；包含科學發明、醫學突破、太空探索等分類。'};
+$('#downloadCsv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['category,title,year,trivia,url,imageUrl,logoUrl\r\n台股,台股首次突破兩萬點,2024,首度站上整數關卡,https://example.com,https://example.com/image.jpg,https://example.com/logo.png\r\n'],{type:'text/csv;charset=utf-8'}));a.download='市場時間線題庫範本.csv';a.click();URL.revokeObjectURL(a.href)};
+function shuffled(arr){return [...arr].sort(()=>Math.random()-.5)}
+$('#start').onclick=()=>{let cats=$$('.category:checked').map(x=>x.value),pool=deck.filter(c=>cats.includes(c.category));if(pool.length<8){alert('所選分類題目少於 8 張，請增加分類或匯入更多題目。');return}let names=$$('.pname').map(x=>x.value.trim()||'玩家');players=names.map(name=>({name,cards:[],score:0,hints:2}));let pile=shuffled(pool);timeline=[pile.pop()];players.forEach(p=>p.cards=pile.splice(0,+$('#initialCards').value));pile=pile;window.drawPile=pile;turn=0;round=0;streak=0;selected=null;timeLimit=Number($('#timeLimit').value);betActive=false;hintFor=null;$('#setup').style.display='none';$('#game').style.display='block';$('#settingsToggle').style.display='inline-block';$('#settingsToggle').onclick=()=>{$('#settings').style.display=$('#settings').style.display==='block'?'none':'block'};render();if(players.length>1)passOverlay(true);else startTurnTimer()};
+function normalize(data){if(!Array.isArray(data))throw Error('題庫必須是 JSON 陣列');const clean=data.map((x,i)=>{let url=String(x.url||'').trim(),imageUrl=String(x.imageUrl||x.image_url||x.image||'').trim();for(let key of ['url','imageUrl']){let value=key==='url'?url:imageUrl;try{if(value&&!['http:','https:'].includes(new URL(value).protocol))value=''}catch{value=''}if(key==='url')url=value;else imageUrl=value}return{id:'c'+i,category:String(x.category||'其他').trim(),title:String(x.title||'').trim(),year:Number(String(x.year||'').replace(/^\uFEFF/,'').slice(0,4)),trivia:String(x.trivia||''),url,imageUrl}}).filter(x=>x.title&&Number.isFinite(x.year)&&x.year>0);if(clean.length<8)throw Error('有效題目至少需要 8 張（需有 title 和 year）');return clean}
+function logoFor(c){if(c.logoUrl)return c.logoUrl;let t=c.title.toLowerCase(),rules=[[/台灣證券交易所|證交所|台股/,'twse.com.tw'],[/台積電|tsmc/,'tsmc.com'],[/apple/,'apple.com'],[/nvidia|輝達/,'nvidia.com'],[/google/,'google.com'],[/youtube/,'youtube.com'],[/facebook/,'facebook.com'],[/instagram/,'instagram.com'],[/tesla/,'tesla.com'],[/chatgpt|openai/,'openai.com'],[/nasdaq|網路泡沫/,'nasdaq.com'],[/雷曼/,'lehman.com'],[/亞洲金融風暴/,'imf.org'],[/black monday|黑色星期一/,'nyse.com']];let match=rules.find(([re])=>re.test(t));if(!match)return '';return `https://www.google.com/s2/favicons?domain=${match[1]}&sz=128`}
+function yearVal(c){return Number(String(c.year).slice(0,4))}function cardEl(c,faceUp=true,small=false){let art=c.category==='台股'?'▤':c.category==='金融市場'?'⌁':c.category==='全球科技'?'◈':'✦',logo=logoFor(c);return `<div class="card ${faceUp?'flipped':''} ${small?'tiny':''}" data-id="${esc(c.id)}" ${!faceUp?'draggable="true"':''}><div class="inner"><div class="face front"><div class="cat">${esc(c.category)}</div>${logo?`<div class="art logo-art"><img class="card-logo" src="${esc(logo)}" alt="事件相關標誌" onerror="this.parentElement.remove();"></div>`:`<div class="art">${art}</div>`}<div class="title">${esc(c.title)}</div><div class="hint">市場事件卡</div></div><div class="face back"><div class="cat">${esc(c.category)} · TIMELINE</div><div class="year">${esc(c.year)} 年</div><div class="title">${esc(c.title)}</div><div class="detail">${esc(c.trivia||'')}</div>${c.imageUrl?`<img class="card-image" src="${esc(c.imageUrl)}" alt="事件相關圖片" loading="lazy" onerror="this.hidden=true">`:''}${c.url?`<a class="smalllink" href="${esc(c.url)}" target="_blank" rel="noopener">延伸閱讀 ↗ ${esc(new URL(c.url).hostname)}</a>`:''}</div></div></div>`}
+function render(){let p=players[turn];$('#turnLabel').textContent=`輪到 ${p.name}`;$('#scoreboard').innerHTML=players.map((x,i)=>`<div class="player ${i===turn?'current':''}"><strong>${esc(x.name)}</strong><small>手牌 ${x.cards.length} 張 · ${x.score} 分 · 提示 ${x.hints}</small></div>`).join('');$('#streak').textContent=`${players.length===1?'連勝':'本局進度'} ${streak}`;$('#hand').innerHTML=p.cards.map((c,i)=>`<div class="handitem ${selected===c.id?'selected':''}" data-index="${i}">${cardEl(c,false)}</div>`).join('')||'<div class="notice">手牌已清空！</div>';$$('.handitem .card').forEach(el=>{el.draggable=false;el.onclick=()=>{if(skipCardClick){skipCardClick=false;return}selected=el.dataset.id;render();sound('select')};el.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();activeDrag={id:el.dataset.id,x:e.clientX,y:e.clientY,started:false};el.setPointerCapture(e.pointerId)}});refreshPlayControls();let html='';timeline.forEach((c,i)=>{html+=`<button class="slot" data-pos="${i}" title="插入這個位置">＋</button>${cardEl(c,true)}`});html+=`<button class="slot" data-pos="${timeline.length}" title="插入最後">＋</button>`;$('#timeline').innerHTML=html;$$('.slot').forEach(s=>{s.onclick=()=>place(+s.dataset.pos);s.ondragover=e=>{e.preventDefault();s.classList.add('over')};s.ondragleave=()=>s.classList.remove('over');s.ondrop=e=>{e.preventDefault();selected=e.dataTransfer.getData('text/plain');place(+s.dataset.pos)}})}
+function passOverlay(first=false){if(players.length===1)return;$('#passTitle').textContent=first?`${players[0].name}，準備開始`:`交給 ${players[turn].name}`;$('#passText').textContent=first?'確認只有你能看到螢幕，再查看手牌。':'請交給下一位玩家。按下按鈕後再查看手牌。';$('#pass').classList.add('show')}
+$('#passGo').onclick=()=>{$('#pass').classList.remove('show');startTurnTimer()};
+function refreshPlayControls(){let p=players[turn];if(!p)return;$('#hintBtn').textContent=`年代提示（${p.hints}）`;$('#hintBtn').disabled=!selected||p.hints<=0||hintFor?.id===String(selected);$('#betBtn').textContent=betActive?'下注加倍：開':'下注加倍：關';$('#hintText').textContent=hintFor&&hintFor.id===String(selected)?hintFor.text:'';$('#timerLabel').textContent=timeLimit?`⏱ ${timeLeft} 秒`:'不限時';$('#timerLabel').style.color=timeLimit&&timeLeft<=5?'var(--bad)':'var(--muted)'}
+$('#hintBtn').onclick=()=>{let p=players[turn],card=p?.cards.find(c=>String(c.id)===String(selected));if(!card)return;if(hintFor?.id===String(selected))return;if(p.hints<=0)return;p.hints--;let decade=Math.floor(yearVal(card)/10)*10;hintFor={id:String(selected),text:`年代提示：這張事件發生於 ${decade} 年代。`};refreshPlayControls();render();sound('select')};
+$('#betBtn').onclick=()=>{betActive=!betActive;refreshPlayControls()};
+function stopTurnTimer(){if(turnTimer)clearInterval(turnTimer);turnTimer=null}
+function startTurnTimer(){stopTurnTimer();if(!timeLimit||!players.length)return;timeLeft=timeLimit;refreshPlayControls();turnTimer=setInterval(()=>{timeLeft--;refreshPlayControls();if(timeLeft<=0){stopTurnTimer();let p=players[turn];if(!p?.cards.length)return;selected=p.cards[Math.floor(Math.random()*p.cards.length)].id;$('#prompt').textContent='時間到！系統代你隨機出牌。';place(Math.floor(Math.random()*(timeline.length+1)))}},1000)}
+let activeDrag=null,skipCardClick=false,dragGhost=null;
+document.addEventListener('pointermove',e=>{if(!activeDrag)return;if(!activeDrag.started&&Math.hypot(e.clientX-activeDrag.x,e.clientY-activeDrag.y)<8)return;activeDrag.started=true;let el=document.querySelector('.handitem .card[data-id="'+CSS.escape(String(activeDrag.id))+'"]');el?.closest('.handitem')?.classList.add('dragging');if(!dragGhost&&el){dragGhost=el.cloneNode(true);dragGhost.classList.add('drag-ghost');dragGhost.style.cssText='position:fixed;z-index:100;pointer-events:none;margin:0;width:'+el.offsetWidth+'px;height:'+el.offsetHeight+'px;opacity:.96;filter:drop-shadow(0 20px 24px #000b);transform:rotate(3deg) scale(1.04);transition:none';document.body.appendChild(dragGhost)}if(dragGhost){dragGhost.style.left=(e.clientX-dragGhost.offsetWidth/2)+'px';dragGhost.style.top=(e.clientY-dragGhost.offsetHeight/2)+'px'}$$('.slot').forEach(x=>x.classList.remove('over'));let target=document.elementFromPoint(e.clientX,e.clientY);let slot=target?.closest('.slot');if(slot)slot.classList.add('over');else{let card=target?.closest('#timeline .card');if(card){let r=card.getBoundingClientRect();let cards=[...$('#timeline').querySelectorAll('.card')];let idx=cards.indexOf(card);let slotEl=$('#timeline').querySelector(`.slot[data-pos="${idx+(e.clientX>r.left+r.width/2?1:0)}"]`);slotEl?.classList.add('over')}}});
+document.addEventListener('pointermove',e=>{if(!activeDrag?.started)return;let tl=$('#timeline'),r=tl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;let cards=[...tl.querySelectorAll('.card')],pos=cards.findIndex(c=>e.clientX<c.getBoundingClientRect().left+c.getBoundingClientRect().width/2);if(pos<0)pos=cards.length;tl.querySelector(`.slot[data-pos="${pos}"]`)?.classList.add('over')});
+document.addEventListener('pointerup',e=>{if(!activeDrag)return;let drag=activeDrag;activeDrag=null;dragGhost?.remove();dragGhost=null;$$('.handitem').forEach(x=>x.classList.remove('dragging'));$$('.slot').forEach(x=>x.classList.remove('over'));if(!drag.started){selected=drag.id;render();sound('select');return}skipCardClick=true;selected=drag.id;let target=document.elementFromPoint(e.clientX,e.clientY),slot=target?.closest('.slot'),pos=null,timelineEl=$('#timeline'),tr=timelineEl.getBoundingClientRect();if(slot)pos=Number(slot.dataset.pos);else if(tr.left<=e.clientX&&e.clientX<=tr.right&&tr.top<=e.clientY&&e.clientY<=tr.bottom){let cards=[...timelineEl.querySelectorAll('.card')],centers=cards.map(c=>{let r=c.getBoundingClientRect();return r.left+r.width/2});pos=centers.findIndex(x=>e.clientX<x);if(pos<0)pos=cards.length}if(pos!==null)place(pos);else{selected=null;render()}setTimeout(()=>skipCardClick=false,0)});
+function place(pos){if(!selected){$('#prompt').textContent='請先選擇一張手牌。';return}let p=players[turn],idx=p.cards.findIndex(x=>String(x.id)===String(selected));if(idx<0)return;stopTurnTimer();let card=p.cards[idx],lo=pos?yearVal(timeline[pos-1]):-Infinity,hi=pos<timeline.length?yearVal(timeline[pos]):Infinity;let correct=yearVal(card)>=lo&&yearVal(card)<=hi;pending={card,pos,correct,idx,bet:betActive};betActive=false;hintFor=null;p.cards.splice(idx,1);if(correct)timeline.splice(pos,0,card);else{let at=timeline.findIndex(x=>yearVal(x)>yearVal(card));timeline.splice(at<0?timeline.length:at,0,card)}selected=null;render();showReveal();}
+function showReveal(){let {card,correct}=pending;$('#revealCard').innerHTML=cardEl(card,true);$('#resultLabel').textContent=correct?'位置正確':'位置不正確';$('#resultTitle').textContent=correct?'漂亮，年代排對了！':'年份揭曉';$('#resultTitle').style.color=correct?'var(--good)':'var(--bad)';$('#resultText').textContent=correct?`${card.year} 年 · ${card.trivia||'這張卡已加入你的時間線。'}`:`${card.year} 年。卡片已移到正確位置，並從牌庫補抽 1 張。`;$('#nextTurn').textContent='繼續';$('#reveal').classList.add('show');sound('flip');setTimeout(()=>sound(correct?'good':'bad'),350)}
+function renderFinale(winner){stopTurnTimer();let ordered=[...timeline].sort((a,b)=>yearVal(a)-yearVal(b)),ranked=[...players].sort((a,b)=>b.score-a.score);$('#finaleTitle').textContent=players.length===1?'挑戰完成！':`${winner.name} 獲勝！`;
+$('#finaleSubtitle').textContent=players.length===1?`連勝 ${streak} 張｜得分 ${winner.score} 分｜本局共收錄 ${ordered.length} 個事件`:`清空手牌獲勝｜得分 ${winner.score} 分｜本局共收錄 ${ordered.length} 個事件`;
+$('#finaleScores').innerHTML=ranked.map((p,i)=>`<div class="finale-score-card"><strong>${i===0?'🏆 ':''}${esc(p.name)}</strong><span>${p.score} 分 · 剩餘手牌 ${p.cards.length} 張</span></div>`).join('');
+$('#finaleCount').textContent=`${ordered.length} 個事件 · 最早 ${ordered[0]?.year??'—'} 年至最晚 ${ordered.at(-1)?.year??'—'} 年`;
+$('#finaleTimeline').innerHTML=ordered.map(c=>`<article class="finale-event"><div class="finale-event-head"><span class="finale-year">${esc(c.year)} 年</span><span class="finale-event-title">${esc(c.title)}</span></div><div class="finale-meta">${esc(c.category)}${c.trivia?'　·　'+esc(c.trivia):''}</div>${c.imageUrl?`<div class="finale-media"><a class="finale-thumb" href="${esc(c.url||c.imageUrl)}" target="_blank" rel="noopener noreferrer" aria-label="開啟${esc(c.title)}相關來源"><img src="${esc(c.imageUrl)}" alt="${esc(c.title)}相關圖片" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.hidden=true"></a><div class="finale-links">${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">開啟來源頁 ↗</a>`:''}<a href="${esc(c.imageUrl)}" target="_blank" rel="noopener noreferrer">查看原圖 ↗</a></div></div>`:c.url?`<div class="finale-media"><div class="finale-links"><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">開啟來源頁 ↗</a></div></div>`:''}</article>`).join('');$('#finale').classList.add('show');$('#downloadTimeline').onclick=()=>downloadTimelineImage(ordered,winner,ranked);$('#printTimeline').onclick=()=>window.print()}
+function downloadTimelineImage(events,winner,ranked){let W=1800,rowH=112,H=Math.max(650,290+events.length*rowH),canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;let c=canvas.getContext('2d');let bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#10263c');bg.addColorStop(1,'#07111d');c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle='#f3c96a';c.font='700 22px Segoe UI, sans-serif';c.fillText('TIMELINE  ·  FINAL RESULTS',100,75);c.fillStyle='#fff1c9';c.font='800 48px Segoe UI, sans-serif';c.fillText(players.length===1?'挑戰完成！':`${winner.name} 獲勝！`,100,137);c.fillStyle='#b8c7d9';c.font='24px Segoe UI, sans-serif';c.fillText(`得分 ${winner.score} 分　｜　本局 ${events.length} 個事件　｜　${new Date().toLocaleDateString('zh-TW')}`,100,183);
+let scoreText=ranked.map((p,i)=>`${i+1}. ${p.name}　${p.score} 分`).join('　　');c.fillStyle='#d4deeb';c.font='20px Segoe UI, sans-serif';c.fillText(scoreText,100,226);let railX=125,startY=290;c.strokeStyle='#42627d';c.lineWidth=4;c.beginPath();c.moveTo(railX,startY);c.lineTo(railX,startY+Math.max(1,events.length-1)*rowH);c.stroke();
+events.forEach((ev,i)=>{let y=startY+i*rowH;c.fillStyle='#f3c96a';c.beginPath();c.arc(railX,y+27,9,0,Math.PI*2);c.fill();c.fillStyle='#f3c96a';c.font='800 24px Segoe UI, sans-serif';c.fillText(String(ev.year),165,y+28);c.fillStyle='#eef5ff';c.font='700 24px Segoe UI, sans-serif';let title=String(ev.title),max=1120;while(c.measureText(title).width>max&&title.length>8)title=title.slice(0,-2)+'…';c.fillText(title,330,y+28);c.fillStyle='#b7c5d7';c.font='18px Segoe UI, sans-serif';let detail=`${ev.category}${ev.trivia?'  ·  '+ev.trivia:''}`,maxDetail=1380;while(c.measureText(detail).width>maxDetail&&detail.length>8)detail=detail.slice(0,-3)+'…';c.fillText(detail,330,y+61);c.strokeStyle='#ffffff18';c.lineWidth=1;c.beginPath();c.moveTo(165,y+83);c.lineTo(W-100,y+83);c.stroke()});c.fillStyle='#8293a7';c.font='16px Segoe UI, sans-serif';c.fillText('EVENT TIMELINE  ·  CHRONOLOGICAL ORDER',100,H-36);canvas.toBlob(blob=>{if(!blob)return;let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`timeline-result-${new Date().toISOString().slice(0,10)}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},'image/png')}
+$('#downloadTimeline').onclick=()=>downloadTimelineImage(timeline,players[turn],[...players].sort((a,b)=>b.score-a.score));$('#printTimeline').onclick=()=>window.print();$('#playAgain').onclick=()=>location.reload();
+$('#nextTurn').onclick=()=>{let {correct}=pending;players[turn].score+=correct?(pending.bet?2:1):(pending.bet?-1:0);if(correct){streak++;if(players[turn].cards.length===0){$('#reveal').classList.remove('show');renderFinale(players[turn]);return}}else{streak=0;if(window.drawPile?.length)players[turn].cards.push(window.drawPile.pop())}$('#reveal').classList.remove('show');turn=(turn+1)%players.length;round++;betActive=false;hintFor=null;render();$('#prompt').textContent=correct?'答對！繼續建立你的事件時間線。':'卡片已歸位，抽一張牌作為懲罰。';if(players.length>1)passOverlay();else startTurnTimer()};
+$('#restart').onclick=()=>location.reload();$('#rules').onclick=()=>alert('輪流選一張隱藏年份的事件卡，猜它應該插在時間軸的哪兩張卡之間。點選「＋」或拖曳放入。每人有 2 枚年代提示籌碼，選牌後可花 1 枚查看年代。可選擇下注加倍：答對得 2 分，答錯扣 1 分；沒下注時答對得 1 分。每回合限時結束會自動隨機出牌。最先清空手牌獲勝；單人模式挑戰連勝與得分。');
+const demoCanvas=document.createElement('canvas'),demoCtx=demoCanvas.getContext('2d');let demoFrame=0,demoStream=null,demoRunning=false;
+function startDemoBackground(){demoRunning=true;let v=$('#bgVideo');v.pause();v.removeAttribute('src');v.srcObject=null;v.load();demoCanvas.width=Math.max(640,innerWidth);demoCanvas.height=Math.max(360,innerHeight);demoStream=demoCanvas.captureStream?demoCanvas.captureStream(24):null;if(demoStream){v.srcObject=demoStream;v.play().catch(()=>{})}document.body.classList.remove('no-video');drawDemo()}
+function drawDemo(){let w=demoCanvas.width,h=demoCanvas.height,c=demoCtx;if(!demoRunning||!w||!h)return;let t=demoFrame++/40;c.fillStyle='#07111d';c.fillRect(0,0,w,h);let g=c.createRadialGradient(w*.7,h*.25,10,w*.5,h*.5,w*.8);g.addColorStop(0,'#17364a');g.addColorStop(1,'#07111d');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='rgba(115,184,210,.24)';for(let x=0;x<w;x+=64){c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let y=0;y<h;y+=56){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}let gap=20,off=(t*18)%gap,base=h*.55;c.lineWidth=2;for(let i=0;i<Math.ceil(w/gap)+1;i++){let x=i*gap-off,center=base-Math.sin(i*.18+t*.17)*h*.08-Math.sin(i*.045-t*.1)*h*.12,op=center+Math.sin(i*2.17+t)*h*.018,cl=center+Math.cos(i*1.31+t*.8)*h*.022;c.strokeStyle=cl<op?'#49d7a2aa':'#fa7474aa';c.fillStyle=cl<op?'#2ab88977':'#df5d6577';c.beginPath();c.moveTo(x,center-h*.035);c.lineTo(x,center+h*.035);c.stroke();c.fillRect(x-5,Math.min(op,cl),10,Math.max(3,Math.abs(cl-op)))}c.beginPath();for(let x=0;x<w;x+=4){let y=h*.38+Math.sin(x*.009+t*.65)*h*.075+Math.sin(x*.023-t*.35)*h*.04;x?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle='#76c8ed66';c.lineWidth=2;c.stroke();requestAnimationFrame(drawDemo)}
+window.addEventListener('resize',()=>{demoCanvas.width=Math.max(640,innerWidth);demoCanvas.height=Math.max(360,innerHeight)});applyVideo('https://videos.pexels.com/video-files/6617198/6617198-hd_1920_1080_25fps.mp4');
+function applyVideo(url,keepObject=false){let v=$('#bgVideo');if(videoObject&&!keepObject){URL.revokeObjectURL(videoObject);videoObject=null}if(!url){startDemoBackground();return}demoRunning=false;v.pause();v.srcObject=null;v.src=url;v.play().catch(()=>{});document.body.classList.remove('no-video')}
+$('#applyUrl').onclick=()=>applyVideo($('#videoUrl').value.trim());$('#clearVideo').onclick=()=>{let warm='https://videos.pexels.com/video-files/6617198/6617198-hd_1920_1080_25fps.mp4';$('#videoUrl').value=warm;applyVideo(warm)};$('#videoFile').onchange=e=>{let f=e.target.files[0];if(f){if(videoObject)URL.revokeObjectURL(videoObject);videoObject=URL.createObjectURL(f);applyVideo(videoObject,true)}};$('#shade').oninput=e=>document.querySelector('.veil').style.background=`linear-gradient(120deg,rgba(6,16,29,${e.target.value/100}),rgba(6,16,29,${Math.max(.25,e.target.value/120)}))`;
+</script></body></html>

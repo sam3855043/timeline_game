@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111d" />
+  <title>事件時間線 3D｜立體桌遊版</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="table-canvas"></canvas>
+
+  <header class="topbar">
+    <div class="row">
+      <h1>◈ 事件時間線 <span class="tag-3d">3D</span></h1>
+      <span id="deckBadge" class="hint">金融事件典藏題庫</span>
+    </div>
+    <div class="row">
+      <div id="cameraToolbar" class="toolbar hidden">
+        <button id="camLeft" class="btn sub small" title="鏡頭左移">◀</button>
+        <button id="camCenter" class="btn sub small" title="鏡頭置中">置中</button>
+        <button id="camFit" class="btn sub small" title="一覽全部">全景</button>
+        <button id="camRight" class="btn sub small" title="鏡頭右移">▶</button>
+      </div>
+      <button class="btn sub small hidden" id="rulesBtn">遊戲說明</button>
+      <button class="btn sub small hidden" id="settingsToggle">⚙ 設定</button>
+      <button class="btn sub small hidden" id="restartBtn">重新開始</button>
+    </div>
+  </header>
+
+  <!-- Setup Screen -->
+  <main id="setupWrap" class="setup-wrap">
+    <section id="setup" class="setup glass">
+      <div class="eyebrow">TIMELINE 3D · PASS & PLAY</div>
+      <h2 class="setup-title">事件時間線 3D</h2>
+      <p class="lead">
+        把事件排回正確年代。選擇或拖曳手牌放到 3D 桌面的「＋」插槽，看卡片立體翻面揭曉年份與冷知識。
+      </p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="playerCount">玩家人數（1–4）</label>
+          <select id="playerCount">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="initialCards">每人起始手牌</label>
+          <select id="initialCards">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="timeLimit">每回合限時</label>
+          <select id="timeLimit">
+            <option value="0">不限時</option>
+            <option value="20" selected>20 秒</option>
+            <option value="30">30 秒</option>
+            <option value="45">45 秒</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="names" class="grid"></div>
+
+      <div class="field">
+        <label>快速選擇內建題庫</label>
+        <div class="row">
+          <button id="financeDeckBtn" class="btn sub small active">金融市場典藏題庫</button>
+          <button id="entertainmentDeckBtn" class="btn sub small">影視娛樂 100 題（含美國影集）</button>
+          <button id="nostalgiaDeckBtn" class="btn sub small">台灣懷舊生活 200 題</button>
+          <button id="worldScienceDeckBtn" class="btn sub small">世界歷史與科學發明 62 題</button>
+        </div>
+        <p class="hint" style="margin:7px 0 0">可切換金融市場、影視娛樂、台灣懷舊生活，或世界歷史與科學發明題庫。</p>
+      </div>
+
+      <div class="field">
+        <label>題庫分類（依目前題庫自動更新）</label>
+        <div class="row" id="categoryList"></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label>匯入自訂題庫（CSV 或 JSON）</label>
+        <input id="deckFile" type="file" accept=".csv,.json,text/csv,application/json" />
+        <div class="row" style="margin-top:9px">
+          <button id="downloadCsv" class="btn sub small">下載 CSV 範本</button>
+          <button id="resetDeck" class="btn sub small">還原內建題庫</button>
+          <span id="deckStatus" class="status">必填 category、title、year；可選 trivia、url、imageUrl、logoUrl</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="jsonPaste">或貼上 JSON 題庫</label>
+        <textarea id="jsonPaste" placeholder='[{"category":"台股","title":"事件名稱","year":2024,"trivia":"補充說明","url":"https://...","imageUrl":"https://example.com/image.jpg","logoUrl":"https://example.com/logo.png"}]'></textarea>
+        <button id="importJson" class="btn sub small" style="margin-top:6px">匯入貼上的 JSON</button>
+      </div>
+
+      <div class="notice">
+        支援欄位：<b>category, title, year, trivia, url, imageUrl, logoUrl</b>。至少 8 張有效卡片。
+      </div>
+
+      <div class="divider"></div>
+      <button id="start" class="btn start-btn">開始排時間線 3D　→</button>
+    </section>
+  </main>
+
+  <!-- In-game HUD & Bottom Hand Dock -->
+  <section id="gameHud" class="game-hud hidden">
+    <div id="settings" class="settings glass hidden">
+      <div class="row" style="justify-content:space-between">
+        <label class="row"><input id="sound" type="checkbox" checked /> 開啟音效</label>
+        <label class="row">桌面亮度 <input id="brightness" type="range" min="35" max="110" value="65" /></label>
+      </div>
+      <p class="hint" style="margin:8px 0 0">提示：拖曳空白桌面可左右平移時間軸，滾輪可滑動，點擊已翻開的 3D 卡片可查看完整冷知識。</p>
+    </div>
+
+    <div class="hud-top">
+      <div class="turn-chip glass">
+        <div class="eyebrow">CURRENT PLAYER</div>
+        <div class="row">
+          <strong id="turnLabel">輪到玩家</strong>
+          <span id="streak" class="badge-pill">連勝 0</span>
+        </div>
+      </div>
+      <div id="scoreboard" class="scoreboard"></div>
+    </div>
+
+    <div class="hand-dock glass">
+      <div class="dock-head">
+        <p class="prompt" id="prompt">點擊一張手牌，再點擊 3D 桌面上的「＋」插槽；或直接把卡片拖到 3D 時間軸上！</p>
+        <div class="row">
+          <button id="hintBtn" class="btn sub small">年代提示</button>
+          <button id="betBtn" class="btn sub small">下注加倍：關</button>
+          <span id="timerLabel" class="timer-pill"></span>
+        </div>
+      </div>
+      <p id="hintText" class="hint-line"></p>
+      <div id="hand" class="hand"></div>
+    </div>
+  </section>
+
+  <!-- Pass Device Overlay -->
+  <div id="pass" class="modal-backdrop">
+    <div class="modal-box glass">
+      <div class="eyebrow">PASS THE DEVICE</div>
+      <h2 id="passTitle">交給下一位玩家</h2>
+      <p id="passText" class="lead">請把裝置交給下一位玩家。按下按鈕後再查看手牌。</p>
+      <button id="passGo" class="btn">我是下一位玩家</button>
+    </div>
+  </div>
+
+  <!-- Reveal Modal -->
+  <div id="reveal" class="modal-backdrop">
+    <div class="modal-box glass">
+      <div class="eyebrow" id="resultLabel">揭曉年份</div>
+      <div id="revealCard"></div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText" class="lead"></p>
+      <button id="nextTurn" class="btn">繼續</button>
+    </div>
+  </div>
+
+  <!-- Inspect 3D Card Modal -->
+  <div id="inspect" class="modal-backdrop">
+    <div class="modal-box glass">
+      <div class="eyebrow">3D CARD INSPECTOR</div>
+      <div id="inspectCard"></div>
+      <div style="margin-top:14px">
+        <button id="closeInspect" class="btn sub">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finale Results Overlay -->
+  <section id="finale" class="finale" aria-label="比賽結果">
+    <div class="finale-shell">
+      <div class="finale-head">
+        <div>
+          <div class="eyebrow">FINAL RESULTS · COMPLETE TIMELINE</div>
+          <h2 class="finale-title" id="finaleTitle">本局時間線</h2>
+          <p class="lead" id="finaleSubtitle"></p>
+        </div>
+        <div class="finale-actions">
+          <button id="downloadTimeline" class="btn">下載時間線 PNG</button>
+          <button id="printTimeline" class="btn sub">列印／另存 PDF</button>
+          <button id="playAgain" class="btn sub">再玩一局</button>
+        </div>
+      </div>
+      <div id="finaleScores" class="finale-score"></div>
+      <div class="row" style="justify-content:space-between;color:var(--muted);font-size:13px">
+        <strong>完整時間線</strong>
+        <span id="finaleCount"></span>
+      </div>
+      <div id="finaleTimeline" class="finale-timeline"></div>
+      <div class="finale-foot">
+        <span>EVENT TIMELINE 3D · 依年份由早至晚排列</span>
+        <span>Created with Timeline 3D</span>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>CYBER RUNNER 3D</title>
+    <script type="module" crossorigin src="./assets/index-HvdGqkTK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-I6yBWnWN.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Top HUD -->
+      <header id="hud" class="hud hidden">
+        <div class="hud-group">
+          <div class="stat-card">
+            <span class="stat-label">SCORE</span>
+            <span id="score-val" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">COMBO</span>
+            <span id="combo-val" class="stat-value accent-magenta">x1</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">DISTANCE</span>
+            <span id="dist-val" class="stat-value">0 m</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">SPEED</span>
+            <span id="speed-val" class="stat-value accent-cyan">120 km/h</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-right">
+          <div id="shield-badge" class="badge hidden">SHIELD ACTIVE</div>
+          <div class="stat-card">
+            <span class="stat-label">BEST</span>
+            <span id="best-val" class="stat-value">0</span>
+          </div>
+          <button id="mute-btn" class="icon-btn" title="Toggle Sound (M)" aria-label="Toggle Sound">
+            🔊
+          </button>
+          <button id="pause-btn" class="icon-btn" title="Pause (P)" aria-label="Pause Game">
+            ⏸
+          </button>
+        </div>
+      </header>
+
+      <!-- Speedup / Milestone Toast -->
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- Start Overlay -->
+      <section id="start-screen" class="overlay">
+        <div class="panel">
+          <div class="kicker">THREE.JS ARCADE EDITION</div>
+          <h1 class="title">CYBER RUNNER <span class="accent-cyan">3D</span></h1>
+          <p class="subtitle">
+            Weave across the neon grid, leap over plasma barriers, duck under laser gates, and collect energy orbs at hypersonic speeds.
+          </p>
+
+          <div class="controls-grid">
+            <div class="control-item"><kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd><span>Switch Lanes</span></div>
+            <div class="control-item"><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd><span>Jump</span></div>
+            <div class="control-item"><kbd>S</kbd> / <kbd>↓</kbd><span>Duck / Fast Drop</span></div>
+            <div class="control-item"><kbd>P</kbd> / <kbd>M</kbd><span>Pause / Mute</span></div>
+          </div>
+
+          <div class="high-score-line">
+            PERSONAL BEST: <span id="start-best" class="accent-cyan">0</span>
+          </div>
+
+          <button id="start-btn" class="primary-btn">LAUNCH RUN</button>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pause-screen" class="overlay hidden">
+        <div class="panel panel-compact">
+          <h2 class="title-sm">SYSTEM PAUSED</h2>
+          <div class="btn-row">
+            <button id="resume-btn" class="primary-btn">RESUME</button>
+            <button id="pause-restart-btn" class="secondary-btn">RESTART</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameover-screen" class="overlay hidden">
+        <div class="panel">
+          <div id="new-record-badge" class="badge badge-gold hidden">NEW RECORD!</div>
+          <h2 class="title-sm accent-magenta">SYSTEM CRASH</h2>
+
+          <div class="summary-grid">
+            <div class="summary-stat">
+              <span class="stat-label">FINAL SCORE</span>
+              <span id="final-score" class="stat-value">0</span>
+            </div>
+            <div class="summary-stat">
+              <span class="stat-label">DISTANCE</span>
+              <span id="final-dist" class="stat-value">0 m</span>
+            </div>
+            <div class="summary-stat">
+              <span class="stat-label">ORBS</span>
+              <span id="final-orbs" class="stat-value accent-cyan">0</span>
+            </div>
+            <div class="summary-stat">
+              <span class="stat-label">BEST SCORE</span>
+              <span id="final-best" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <button id="restart-btn" class="primary-btn">RUN AGAIN</button>
+          <div class="hint">Press <kbd>Space</kbd> or <kbd>Enter</kbd> to retry</div>
+        </div>
+      </section>
+    </div>
+
+  </body>
+</html>

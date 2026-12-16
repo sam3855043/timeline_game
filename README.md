@@ -1,78 +1,69 @@
-# 事件時間線｜網頁桌遊
+# PLAYROOM｜遊戲大廳
 
-單一 HTML 檔案製作的時間線派對桌遊，可在瀏覽器直接開啟。支援 1–4 人、內建題庫、自訂 CSV／JSON 題庫、背景影片，以及比賽結果時間線。
+這個 repo 收錄四款可在瀏覽器遊玩的遊戲，入口頁會列出各遊戲與簡介。
 
-## 開始遊玩
+## 遊戲列表
 
-1. 用瀏覽器開啟同資料夾中的 `index.html`。不需要安裝套件或啟動伺服器。
-2. 選擇 1–4 位玩家、起始手牌數與每回合時間。
-3. 選擇題庫，勾選要遊玩的分類，再按「開始排時間線」。
-4. 猜事件的年份，把手牌拖到時間軸適當位置；也可以先點卡片，再點時間軸上的「＋ 放這裡」。
-5. 翻牌後查看年份與補充資料。最先清空手牌的玩家獲勝；單人遊玩則挑戰連勝與得分。
+| 遊戲 | 說明 | 開啟 |
+| --- | --- | --- |
+| 事件時間線 | 懷舊生活、影視娛樂與金融事件的時間線卡牌遊戲；1–4 人 | [遊玩](./games/timeline_game/index.html) |
+| 事件時間線 3D | 以立體桌面呈現的時間線派對桌遊；1–4 人 | [遊玩](./games/timeline_game_3d/dist/index.html) |
+| 豪宅疑雲 | 搜證並找出兇手、兇器與案發地點；3–6 人 | [遊玩](./games/Clue_game/index.html) |
+| Cyber Runner 3D | 霓虹風格 3D 街機賽道遊戲 | [遊玩](./games/cyber_runner_3d/dist/index.html) |
 
-多人遊玩使用同一台裝置輪流傳遞。交接畫面會提示玩家確認螢幕後再開始回合。
+## 部署到 GitHub Pages
 
-## 內建題庫
+本 repo 已準備好從 `main` 分支根目錄發佈。設定一次後，每次推送到 `main`，GitHub Pages 都會重新發佈網站。
 
-- **金融市場典藏題庫**：金融、台股與科技市場事件。
-- **影視娛樂 100 題**：台灣與國際影視、音樂，包含美國影集。
-- **台灣懷舊生活 200 題**：生活記憶與影視娛樂混合題庫，可依分類勾選遊玩內容。
-- **世界歷史與科學發明 62 題**：涵蓋科學發明、醫學突破、太空探索、能源與交通及世界歷史事件。
+1. 開啟 GitHub repo：[sam3855043/timeline_game](https://github.com/sam3855043/timeline_game)。
+2. 點選 **Settings**，再從側邊欄開啟 **Pages**。
+3. 在 **Build and deployment** 的 **Source** 選 **Deploy from a branch**。
+4. 在 **Branch** 選 `main`，資料夾選 `/(root)`，再按 **Save**。
+5. 等待 GitHub Pages 建置完成；回到 Pages 設定頁即可看到網站網址。
 
-選取內建題庫後，題庫分類會依目前題目更新。匯入自訂題庫會取代目前題庫；按「還原內建題庫」可回到預設題庫。
+此專案網址預計為：<https://sam3855043.github.io/timeline_game/>。第一次發佈可能需要幾分鐘。GitHub Pages 會使用來源分支根目錄的 `index.html` 作為入口；本 repo 的入口頁與所有遊戲檔案都已放在這個位置架構中。[GitHub Pages 發佈來源設定](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-## 匯入自訂題庫
+### 後續更新網站
 
-可選擇 CSV 檔、JSON 檔，或直接貼上 JSON。每題至少要有 `category`、`title`、`year`，整份題庫至少需要 8 張有效卡片。其他欄位皆可省略：
+在本機 repo 資料夾執行：
 
-| 欄位 | 用途 |
-| --- | --- |
-| `category` | 分類名稱，會出現在分類勾選區 |
-| `title` | 卡片上的事件名稱 |
-| `year` | 事件年份 |
-| `trivia` | 翻牌後顯示的補充說明 |
-| `url` | 來源頁或延伸閱讀連結 |
-| `imageUrl` | 線上圖片網址；翻牌後與結算時間線可顯示縮圖 |
-| `logoUrl` | 直接圖片網址；顯示在未揭曉卡片正面 |
-
-JSON 範例：
-
-```json
-[
-  {
-    "category": "台灣生活",
-    "title": "事件名稱",
-    "year": 1995,
-    "trivia": "事件補充說明",
-    "url": "https://example.com/story",
-    "imageUrl": "https://example.com/photo.jpg",
-    "logoUrl": "https://example.com/logo.png"
-  }
-]
+```bash
+git add .
+git commit -m "Update games"
+git push
 ```
 
-CSV 第一列使用欄位名稱，例如：
+推送成功後，GitHub Pages 會自動部署最新內容。可在 repo 的 **Actions** 分頁查看建置狀態。
 
-```csv
-category,title,year,trivia,url,imageUrl,logoUrl
-台灣生活,事件名稱,1995,事件補充說明,https://example.com/story,https://example.com/photo.jpg,https://example.com/logo.png
+## 本機遊玩
+
+直接用瀏覽器開啟 repo 根目錄的 `index.html` 即可看到選單。每款遊戲卡片會開啟各自的 HTML 頁面。背景影片及外部圖片、連結需要網路連線。
+
+兩款 3D 遊戲都附有可直接部署的 `dist/` 建置版本，所以 Pages 不需要安裝 Node.js。若要修改 3D 遊戲原始碼，可進入對應遊戲資料夾執行：
+
+```bash
+npm install
+npm run dev
 ```
 
-在結算時間線中，點縮圖會前往來源頁（有填 `url` 時），旁邊也會提供來源頁與原圖連結。圖片必須是瀏覽器可直接載入的公開圖片網址；有些網站會禁止外部嵌入，這時縮圖可能無法顯示，但原圖網址連結仍可使用。
+要重新建立靜態版本則執行：
 
-## 比賽結果與匯出
+```bash
+npm run build
+```
 
-遊戲結束後會顯示勝者、分數與按年份排序的完整時間線。
+`vite.config.js` 已使用相對資源路徑，支援部署在 GitHub Pages 的 repo 子路徑下。重新建置後請一併提交更新的 `dist/` 內容。
 
-- **下載時間線 PNG**：下載圖檔，適合快速分享；目前 PNG 會輸出文字時間線，不包含線上縮圖。
-- **列印／另存 PDF**：開啟瀏覽器列印功能，可列印或儲存 PDF；若遠端圖片已載入，列印版會包含縮圖。
+## 專案結構
 
-## 背景影片與音效
+```text
+index.html                         遊戲大廳入口
+README.md                          專案與部署說明
+games/
+  Clue_game/                       豪宅疑雲
+  cyber_runner_3d/                 Cyber Runner 3D 原始碼與 dist
+  timeline_game/                   事件時間線卡牌版
+  timeline_game_3d/                事件時間線 3D 原始碼與 dist
+```
 
-遊戲開始後按右上方「設定」，可以貼上可直接播放的 MP4／WebM 網址，或載入本機 MP4／WebM 檔案；也可以調整遮罩濃度和音效。預設背景是 Pexels 的溫馨家庭短片。背景影片使用線上網址時需要網路連線；若影片來源限制外部播放，請換成其他可直接播放的影片網址或本機影片。
-
-## 技術與相容性
-
-- 所有遊戲程式與內建題庫都在 `index.html`，不需要建置流程。
-- 遊戲邏輯可離線使用；線上背景影片、外部圖片和連結需要網路。
-- 線上縮圖的可見性取決於圖片主機是否允許載入。瀏覽器的跨來源安全規則也會限制把遠端圖片繪進可下載的 PNG，因此目前 PNG 匯出保留完整文字內容，圖片可透過結算頁縮圖或原圖連結查看。
+`node_modules` 和各遊戲原本的 `.git` 目錄不納入這個 repo；所需相依套件可由 `package-lock.json` 還原。
