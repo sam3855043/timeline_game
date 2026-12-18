@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { artForCategory } from './deckUtils.js';
+import { artForCategory, yearText } from './deckUtils.js';
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -123,7 +123,7 @@ function makeBackTexture(card) {
   // Prominent Year
   ctx.fillStyle = '#ffe5a1';
   ctx.font = '900 76px "Segoe UI", "Noto Sans TC", sans-serif';
-  const yearLabel = `${card.year} 年`;
+  const yearLabel = yearText(card);
   ctx.fillText(yearLabel, 44, 162);
 
   // Divider line
