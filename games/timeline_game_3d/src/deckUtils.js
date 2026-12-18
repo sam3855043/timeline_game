@@ -8,8 +8,20 @@ export function esc(v = '') {
   }[c]));
 }
 
+/** Year as a number; negative = BC (e.g. -91 is 91 BC). */
+export function parseYear(v) {
+  const m = String(v ?? '').replace(/^\uFEFF/, '').trim().match(/^-?\d{1,4}/);
+  return m ? Number(m[0]) : NaN;
+}
+
 export function yearVal(card) {
-  return Number(String(card.year).slice(0, 4));
+  return parseYear(card.year);
+}
+
+/** "1862 年" or, for BC, "前 91 年". */
+export function yearText(cardOrYear) {
+  const y = typeof cardOrYear === 'object' ? yearVal(cardOrYear) : parseYear(cardOrYear);
+  return y < 0 ? `前 ${-y} 年` : `${y} 年`;
 }
 
 export function shuffled(arr) {
@@ -75,13 +87,13 @@ export function normalizeDeck(data) {
       id: `c${i}`,
       category: String(x.category || '其他').trim(),
       title: String(x.title || '').trim(),
-      year: Number(String(x.year || '').replace(/^\uFEFF/, '').slice(0, 4)),
+      year: parseYear(x.year),
       trivia: String(x.trivia || ''),
       url: sanitizeHttpUrl(x.url),
       imageUrl: sanitizeHttpUrl(x.imageUrl || x.image_url || x.image),
       logoUrl: sanitizeHttpUrl(x.logoUrl || x.logo_url),
     }))
-    .filter((x) => x.title && Number.isFinite(x.year) && x.year > 0);
+    .filter((x) => x.title && Number.isFinite(x.year) && x.year !== 0);
 
   if (clean.length < 8) {
     throw new Error('有效題目至少需要 8 張（需有 title 和 year）');

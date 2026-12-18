@@ -6,6 +6,7 @@ import {
   starter,
   worldScienceDeck,
 } from './decks.js';
+import { literatureDeck } from './literatureDeck.js';
 import {
   artForCategory,
   esc,
@@ -13,6 +14,7 @@ import {
   normalizeDeck,
   parseCSV,
   shuffled,
+  yearText,
   yearVal,
 } from './deckUtils.js';
 import { renderFinaleModal } from './finale.js';
@@ -71,7 +73,7 @@ export class TimelineGame3D {
     this.renderCategories();
 
     const setActiveDeckBtn = (activeId) => {
-      ['financeDeckBtn', 'entertainmentDeckBtn', 'nostalgiaDeckBtn', 'worldScienceDeckBtn'].forEach((id) => {
+      ['financeDeckBtn', 'entertainmentDeckBtn', 'nostalgiaDeckBtn', 'worldScienceDeckBtn', 'literatureDeckBtn'].forEach((id) => {
         $(`#${id}`).classList.toggle('active', id === activeId);
       });
     };
@@ -108,6 +110,15 @@ export class TimelineGame3D {
         '台灣懷舊生活 · 200 題',
         '已載入 200 題台灣懷舊生活題庫；可在分類選項中挑選想玩的主題。',
         'nostalgiaDeckBtn'
+      );
+    };
+
+    $('#literatureDeckBtn').onclick = () => {
+      loadDeck(
+        literatureDeck,
+        '中外文學名著 · 300 題',
+        '已載入 300 題文學名著題庫：中國文學名著 100、世界名著 62、法國／德國／美國名著各 46；古代作品年份為約略年代，「前」表示西元前。',
+        'literatureDeckBtn'
       );
     };
 
@@ -194,7 +205,8 @@ export class TimelineGame3D {
       const card = p?.cards.find((c) => String(c.id) === String(this.selected));
       if (!card || p.hints <= 0 || this.hintFor?.id === String(this.selected)) return;
       p.hints--;
-      const decade = Math.floor(yearVal(card) / 10) * 10;
+      const y = yearVal(card);
+      const decade = y < 0 ? `西元前 ${Math.floor(-y / 10) * 10}` : `${Math.floor(y / 10) * 10}`;
       this.hintFor = { id: String(this.selected), text: `年代提示：這張事件發生於 ${decade} 年代。` };
       this.sound.play('select');
       this.renderHUD();
@@ -284,7 +296,7 @@ export class TimelineGame3D {
           </div>
           <div class="face back">
             <div class="cat">${esc(card.category)} · TIMELINE</div>
-            <div class="year">${esc(card.year)} 年</div>
+            <div class="year">${esc(yearText(card))}</div>
             <div class="title">${esc(card.title)}</div>
             <div class="detail">${esc(card.trivia || '')}</div>
             ${
@@ -470,8 +482,8 @@ export class TimelineGame3D {
     $('#resultTitle').textContent = correct ? '漂亮，年代排對了！' : '年份揭曉';
     $('#resultTitle').style.color = correct ? 'var(--good)' : 'var(--bad)';
     $('#resultText').textContent = correct
-      ? `${card.year} 年 · ${card.trivia || '這張卡已加入 3D 時間軸。'}`
-      : `${card.year} 年。3D 卡片已自動歸位，並從牌庫補抽 1 張。`;
+      ? `${yearText(card)} · ${card.trivia || '這張卡已加入 3D 時間軸。'}`
+      : `${yearText(card)}。3D 卡片已自動歸位，並從牌庫補抽 1 張。`;
     $('#reveal').classList.add('show');
     this.sound.play('flip');
     setTimeout(() => this.sound.play(correct ? 'good' : 'bad'), 320);
