@@ -57,8 +57,50 @@ export class WavelengthGame3D {
       .join('');
   }
 
+  applyCategoryPreset(btnId, categories, guideText) {
+    const allChecks = [...document.querySelectorAll('.cat-check')];
+    allChecks.forEach((el) => {
+      el.checked = categories === null ? true : categories.includes(el.value);
+    });
+    ['presetAll', 'presetIcebreaker', 'presetWarmup', 'presetDeep', 'presetParty3'].forEach((id) => {
+      $(`#${id}`).classList.toggle('active', id === btnId);
+    });
+    $('#presetGuide').textContent = guideText;
+  }
+
   bindUI() {
     $('#soundToggle').onchange = (e) => this.sound.setEnabled(e.target.checked);
+
+    $('#presetAll').onclick = () =>
+      this.applyCategoryPreset(
+        'presetAll',
+        null,
+        '已全選全部 14 個主題分類（共 349 題），適合自由派對開玩。'
+      );
+    $('#presetIcebreaker').onclick = () =>
+      this.applyCategoryPreset(
+        'presetIcebreaker',
+        ['1. 破冰期：生活喜好'],
+        '🍽️ 破冰期（剛入座、等上菜）：用生活喜好與無壓力選擇暖場，讓大家自然開口。'
+      );
+    $('#presetWarmup').onclick = () =>
+      this.applyCategoryPreset(
+        'presetWarmup',
+        ['2. 升溫期：行為習慣'],
+        '🔥 升溫期（吃到一半、氣氛熱絡）：用「行為習慣」看個性！建議邀請新朋友擔任提示者，大家一起猜他的想法。'
+      );
+    $('#presetDeep').onclick = () =>
+      this.applyCategoryPreset(
+        'presetDeep',
+        ['3. 交心期：感受價值'],
+        '☕ 交心期（飯後甜點、飲料時間）：用「感受與價值觀」深聊，讓每個人自在分享內心想法。'
+      );
+    $('#presetParty3').onclick = () =>
+      this.applyCategoryPreset(
+        'presetParty3',
+        ['1. 破冰期：生活喜好', '2. 升溫期：行為習慣', '3. 交心期：感受價值'],
+        '✨ 已選取「破冰期＋升溫期＋交心期」共 45 題聚會專屬題庫！'
+      );
 
     $('#camFront').onclick = () => this.device.setCameraPreset('front');
     $('#camAngle').onclick = () => this.device.setCameraPreset('angle');
