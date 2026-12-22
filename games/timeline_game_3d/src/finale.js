@@ -1,4 +1,4 @@
-import { esc, yearVal } from './deckUtils.js';
+import { esc, yearText, yearVal } from './deckUtils.js';
 
 export function renderFinaleModal(timeline, players, turn, streak, onPlayAgain) {
   const ordered = [...timeline].sort((a, b) => yearVal(a) - yearVal(b));
@@ -21,14 +21,14 @@ export function renderFinaleModal(timeline, players, turn, streak, onPlayAgain) 
     .join('');
 
   document.getElementById('finaleCount').textContent =
-    `${ordered.length} 個事件 · 最早 ${ordered[0]?.year ?? '—'} 年至最晚 ${ordered.at(-1)?.year ?? '—'} 年`;
+    `${ordered.length} 個事件 · 最早 ${ordered[0] ? yearText(ordered[0]) : '—'}至最晚 ${ordered.at(-1) ? yearText(ordered.at(-1)) : '—'}`;
 
   document.getElementById('finaleTimeline').innerHTML = ordered
     .map(
       (c) => `
       <article class="finale-event">
         <div class="finale-event-head">
-          <span class="finale-year">${esc(c.year)} 年</span>
+          <span class="finale-year">${esc(yearText(c))}</span>
           <span class="finale-event-title">${esc(c.title)}</span>
         </div>
         <div class="finale-meta">${esc(c.category)}${c.trivia ? `　·　${esc(c.trivia)}` : ''}</div>
@@ -112,7 +112,7 @@ function downloadTimelineImage(events, winner, ranked, isSolo) {
 
     c.fillStyle = '#f3c96a';
     c.font = '800 24px Segoe UI, sans-serif';
-    c.fillText(String(ev.year), 165, y + 28);
+    c.fillText(yearVal(ev) < 0 ? `前${-yearVal(ev)}` : String(ev.year), 165, y + 28);
 
     c.fillStyle = '#eef5ff';
     c.font = '700 24px Segoe UI, sans-serif';
